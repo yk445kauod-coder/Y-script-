@@ -12,7 +12,7 @@
 | Emergency restore | ✅ سكربت جاهز |
 
 > لا تدّعي أن Phase 1 "يعمل على Windows" قبل تنفيذ WinDivert واختباره. الـ lab
-> الحالي (14/14) على Linux/nftables.
+> الحالي (15/15) على Linux/nftables.
 
 ## 2. البناء والتثبيت
 

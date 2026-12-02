@@ -113,6 +113,20 @@ HTTP_OUT=$(timeout 20 ip netns exec "$CLIENT_NS" "$BIN/names-probe" http -url ht
 echo "$HTTP_OUT" >>"$RESULTS"
 echo "$HTTP_OUT" | grep -q 'status=200' && record forwarding_snat pass "$HTTP_OUT" || record forwarding_snat fail "$HTTP_OUT"
 
+# --- Counter accuracy: nftables bytes vs application bytes ---
+BEFORE=$(curl -s -H "Authorization: Bearer $TOKEN" "$API/api/devices" | jq -r '[.[] | select(.ip=="192.168.50.100")][0].down // 0')
+COUNT_OUT=$(ip netns exec "$CLIENT_NS" "$BIN/names-probe" http -url "http://10.0.0.2:8080/?n=102400" -src 192.168.50.100 2>&1)
+GOT=$(echo "$COUNT_OUT" | sed -n 's/.*bytes=\([0-9]*\).*/\1/p')
+sleep 3
+AFTER=$(curl -s -H "Authorization: Bearer $TOKEN" "$API/api/devices" | jq -r '[.[] | select(.ip=="192.168.50.100")][0].down // 0')
+DELTA=$((AFTER - BEFORE))
+DIFF=$(awk -v d="$DELTA" -v g="${GOT:-0}" 'BEGIN{ if (g<=0) {print 999; exit} printf "%.1f", (d-g)*100/g }')
+if [ "${GOT:-0}" -gt 0 ] && awk -v p="$DIFF" 'BEGIN{exit !(p <= 25)}'; then
+  record counter_accuracy pass "app=${GOT}B nft=${DELTA}B diff=${DIFF}%"
+else
+  record counter_accuracy fail "app=${GOT:-0}B nft=${DELTA}B diff=${DIFF}%"
+fi
+
 # --- DNS ---
 DNS_OUT=$(ip netns exec "$CLIENT_NS" "$BIN/names-probe" dns -server 192.168.50.1:53 -name example.com 2>&1)
 echo "$DNS_OUT" >>"$RESULTS"

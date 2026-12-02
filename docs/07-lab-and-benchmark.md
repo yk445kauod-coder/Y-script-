@@ -17,7 +17,7 @@ flowchart LR
   C --- GW --- WAN
 ```
 
-- `lab/run.sh`: 14 فحص E2E (DHCP، DNS، ECH، blocklist، kill switch، static IP،
+- `lab/run.sh`: 15 فحص E2E (DHCP، DNS، ECH، blocklist، kill switch، static IP،
   quota، emergency).
 - `lab/bench.sh`: throughput/CPU/RTT مع 1/2/4 عملاء.
 - كل شيء في namespaces؛ لا يلمس شبكة الجهاز.
@@ -32,13 +32,14 @@ sudo SIZE=16777216 CLIENTS="1 2 4" bash lab/bench.sh
 
 ## 3. نتائج E2E الحالية
 
-آخر تشغيل: **14 passed, 0 failed**.
+آخر تشغيل: **15 passed, 0 failed**.
 
 | الفحص | النتيجة | ملاحظة |
 |---|---|---|
 | `dhcp_lease` | pass | lease `192.168.50.100` |
 | `api_auth` | pass | بدون token → 401 |
 | `forwarding_snat` | pass | HTTP 200 عبر البوابة |
+| `counter_accuracy` | pass | 102400B تطبيق مقابل 103568B nft (فرق 1.1%) |
 | `dns_resolve` | pass | `example.com -> 203.0.113.10` |
 | `force_dns` | pass | DNS خارجي → timeout |
 | `ech_strip` | pass | لا `echconfig` في HTTPS RR |

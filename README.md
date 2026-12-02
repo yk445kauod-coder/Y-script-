@@ -35,11 +35,11 @@ whitelist/blacklist، قطع كامل للشبكة أو لمجموعة أو لج
 
 ```bash
 make build                 # bin/namesd, bin/namesctl, bin/names-probe
-sudo bash lab/run.sh       # 14 فحص E2E على namespaces + veth
+sudo bash lab/run.sh       # 15 فحص E2E على namespaces + veth
 sudo bash lab/bench.sh     # throughput/CPU/RTT بعدد أجهزة متزايد
 ```
 
-نتيجة الـ lab الحالية: **14 passed, 0 failed**. القياسات في
+نتيجة الـ lab الحالية: **15 passed, 0 failed**. القياسات في
 [`lab/bench-results.csv`](lab/bench-results.csv).
 
 ## الاستخدام اليدوي
