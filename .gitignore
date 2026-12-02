@@ -10,3 +10,8 @@
 .DS_Store
 
 .openhands/
+cloud/node_modules/
+cloud/.wrangler/
+cloud/.dev.vars
+config/names.cloud.json
+config/*.bak

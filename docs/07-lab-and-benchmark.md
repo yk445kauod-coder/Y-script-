@@ -80,7 +80,7 @@ sudo SIZE=16777216 CLIENTS="1 2 4" bash lab/bench.sh
 ## 5. ما لم يُختبر بعد
 
 - Windows Service على جهاز حقيقي (WinDivert غير منفَّذ).
-- Router adapter (Mode B) — لا API على ZTE.
+- Router adapter (Mode B) — لا API عام مستقر على ZTE؛ الـ adapter يخاطب واجهة الويب بمسارات قابلة للضبط.
 - IPv6.
 - DoH عبر IP مباشر، VPN مخصّص، ECH مع متصفح حقيقي (اختبرنا الرد فقط).
 - 50+ جهاز / سيناريو مدرسة كامل.

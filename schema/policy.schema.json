@@ -304,6 +304,48 @@
               "maximum": 720
             }
           }
+        },
+        "zte": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "base_url": {
+              "type": "string"
+            },
+            "username": {
+              "type": "string"
+            },
+            "password": {
+              "type": "string"
+            },
+            "login_path": {
+              "type": "string"
+            },
+            "login_action": {
+              "type": "string"
+            },
+            "username_field": {
+              "type": "string"
+            },
+            "password_field": {
+              "type": "string"
+            },
+            "csrf_field": {
+              "type": "string"
+            },
+            "dhcp_on_path": {
+              "type": "string"
+            },
+            "dhcp_off_path": {
+              "type": "string"
+            },
+            "auto_restore_dhcp": {
+              "type": "boolean"
+            }
+          }
         }
       }
     },

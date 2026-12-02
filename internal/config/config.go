@@ -20,6 +20,13 @@ type Config struct {
 	DHCPListen   string `json:"dhcp_listen,omitempty"`
 	DNSListen    string `json:"dns_listen,omitempty"`
 	LogLevel     string `json:"log_level,omitempty"`
+	Cloud        Cloud  `json:"cloud,omitempty"`
+}
+
+type Cloud struct {
+	URL         string `json:"url,omitempty"`
+	Token       string `json:"token,omitempty"`
+	PollSeconds int    `json:"poll_seconds,omitempty"`
 }
 
 func Load(path string) (*Config, error) {

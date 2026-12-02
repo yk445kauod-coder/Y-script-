@@ -213,6 +213,7 @@ func (d *Daemon) Run(ctx context.Context) error {
 			d.log.Error("api stopped", "err", err)
 		}
 	}()
+	d.startCloud(runCtx)
 	d.log.Info("names started", "version", d.version, "policy", d.cfg.Policy, "mode", d.dp.Name())
 
 	tick := time.NewTicker(2 * time.Second)

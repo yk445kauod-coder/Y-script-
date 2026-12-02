@@ -1,0 +1,17 @@
+{
+  "policy": "policy.school.json",
+  "db": "names.db",
+  "api_listen": "127.0.0.1:8080",
+  "api_token": "change-me-32-chars-minimum-0000",
+  "datapath_mode": "auto",
+  "lan_interface": "Ethernet",
+  "wan_interface": "Ethernet",
+  "dhcp_listen": ":67",
+  "dns_listen": ":53",
+  "log_level": "info",
+  "cloud": {
+    "url": "https://names-cloud.yk445kauod.workers.dev",
+    "token": "REPLACE_WITH_NODE_TOKEN",
+    "poll_seconds": 30
+  }
+}

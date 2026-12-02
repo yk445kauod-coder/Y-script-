@@ -144,6 +144,31 @@ ON CONFLICT(day,device) DO UPDATE SET down=excluded.down, up=excluded.up`,
 	return tx.Commit()
 }
 
+type UsageRow struct {
+	Day    string
+	Device string
+	Down   int64
+	Up     int64
+}
+
+// UsageSince returns persisted counters from a quota-day key onward.
+func (s *Store) UsageSince(since string) ([]UsageRow, error) {
+	rows, err := s.db.Query(`SELECT day,device,down,up FROM counters WHERE day >= ? ORDER BY day DESC, down DESC`, since)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []UsageRow
+	for rows.Next() {
+		var r UsageRow
+		if err := rows.Scan(&r.Day, &r.Device, &r.Down, &r.Up); err != nil {
+			return nil, err
+		}
+		out = append(out, r)
+	}
+	return out, rows.Err()
+}
+
 func (s *Store) LoadCounters(day string) (map[string]quota.Usage, error) {
 	rows, err := s.db.Query(`SELECT device,down,up FROM counters WHERE day=?`, day)
 	if err != nil {

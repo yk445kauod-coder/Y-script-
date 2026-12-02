@@ -2,8 +2,10 @@ package daemon
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 
@@ -12,6 +14,7 @@ import (
 	"names/internal/policy"
 	"names/internal/quota"
 	"names/internal/store"
+	"names/internal/zte"
 )
 
 func (d *Daemon) Status(context.Context) api.Status {
@@ -78,6 +81,110 @@ func (d *Daemon) Devices(context.Context) []api.DeviceView {
 	}
 	d.mu.Unlock()
 	return out
+}
+
+func (d *Daemon) Reports(_ context.Context, days int) (api.Report, error) {
+	if days <= 0 || days > 90 {
+		days = 7
+	}
+	eng := d.eng.Load()
+	now := time.Now()
+	from := eng.DayKey(now.AddDate(0, 0, -days+1))
+	usage, err := d.st.UsageSince(from)
+	if err != nil {
+		return api.Report{}, err
+	}
+	p := d.pol.Load()
+	names := map[string]string{}
+	groups := map[string]string{}
+	for _, dev := range p.Devices {
+		names[dev.ID] = dev.Name
+		groups[dev.ID] = dev.Group
+	}
+	rep := api.Report{Days: days, From: from, To: eng.DayKey(now), Rows: []api.ReportRow{}}
+	for _, u := range usage {
+		rep.Rows = append(rep.Rows, api.ReportRow{
+			Day: u.Day, Device: u.Device, Name: names[u.Device], Group: groups[u.Device],
+			Down: u.Down, Up: u.Up,
+		})
+		rep.TotalDown += u.Down
+		rep.TotalUp += u.Up
+	}
+	sort.SliceStable(rep.Rows, func(i, j int) bool {
+		if rep.Rows[i].Day == rep.Rows[j].Day {
+			return rep.Rows[i].Down > rep.Rows[j].Down
+		}
+		return rep.Rows[i].Day > rep.Rows[j].Day
+	})
+	return rep, nil
+}
+
+// UpdateDevice edits the policy inventory entry for a discovered device. A
+// device that only exists at runtime (mac:/ip:) is added to the inventory so a
+// group or a friendly name survives the next lease.
+func (d *Daemon) UpdateDevice(ctx context.Context, id string, upd api.DeviceUpdate) error {
+	d.mu.Lock()
+	ref, ok := d.refByIDLocked(id)
+	d.mu.Unlock()
+	if !ok {
+		return fmt.Errorf("unknown device %q", id)
+	}
+	if ref.MAC == "" && (upd.IP == nil || *upd.IP == "") && ref.IP == "" {
+		return fmt.Errorf("device has no MAC or IP; cannot add it to the inventory")
+	}
+	raw, err := json.Marshal(d.pol.Load())
+	if err != nil {
+		return err
+	}
+	var p policy.Policy
+	if err := json.Unmarshal(raw, &p); err != nil {
+		return err
+	}
+	idx := -1
+	for i := range p.Devices {
+		dev := p.Devices[i]
+		if (ref.ID != "" && dev.ID == ref.ID) ||
+			(ref.MAC != "" && strings.EqualFold(dev.MAC, ref.MAC)) ||
+			(ref.IP != "" && dev.IP == ref.IP) {
+			idx = i
+			break
+		}
+	}
+	if idx < 0 {
+		if ref.MAC == "" {
+			return fmt.Errorf("static-IP device without a MAC cannot be added; give it a DHCP lease first")
+		}
+		devID := ref.ID
+		if strings.HasPrefix(devID, "mac:") || strings.HasPrefix(devID, "ip:") {
+			devID = ref.MAC
+		}
+		p.Devices = append(p.Devices, policy.Device{ID: devID, MAC: ref.MAC, IP: ref.IP})
+		idx = len(p.Devices) - 1
+	}
+	dev := &p.Devices[idx]
+	if upd.Name != nil {
+		dev.Name = *upd.Name
+	}
+	if upd.Group != nil {
+		dev.Group = *upd.Group
+	}
+	if upd.User != nil {
+		dev.User = *upd.User
+	}
+	if upd.IP != nil {
+		dev.IP = *upd.IP
+	}
+	if upd.Static != nil {
+		dev.Static = *upd.Static
+	}
+	body, err := json.MarshalIndent(&p, "", "  ")
+	if err != nil {
+		return err
+	}
+	if err := d.SavePolicy(ctx, body); err != nil {
+		return err
+	}
+	return d.st.AddEvent("device:update", id, "inventory updated")
 }
 
 func (d *Daemon) SetDeviceBlocked(ctx context.Context, id string, blocked bool) error {
@@ -215,6 +322,13 @@ func (d *Daemon) Emergency(ctx context.Context) error {
 	d.mu.Lock()
 	d.networkBlocked = false
 	d.mu.Unlock()
+	if zcfg := d.pol.Load().Settings.ZTE; zcfg.Enabled && zcfg.AutoRestoreDHCP {
+		if err := zte.NewHTTP(zcfg).SetDHCP(ctx, true); err != nil {
+			d.log.Warn("zte: could not re-enable DHCP automatically", "err", err)
+		} else {
+			d.log.Info("zte: DHCP re-enabled on the router")
+		}
+	}
 	if d.cancel != nil {
 		d.cancel()
 	}

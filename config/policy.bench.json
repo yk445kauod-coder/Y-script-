@@ -47,6 +47,12 @@
       "gateway": "192.168.50.1",
       "dns_server": "192.168.50.1",
       "lease_hours": 1
+    },
+    "zte": {
+      "enabled": false,
+      "base_url": "http://192.168.1.1",
+      "username": "admin",
+      "auto_restore_dhcp": false
     }
   },
   "groups": [

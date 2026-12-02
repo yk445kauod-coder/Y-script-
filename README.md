@@ -4,11 +4,14 @@
 whitelist/blacklist، قطع كامل للشبكة أو لمجموعة أو لجهاز، مع لوحة محلية.
 أول نشر مستهدف: **مدرسة/جامعة**، لكن الـ Policy Pack والـ API عامّان لأي مؤسسة.
 
-> **حالة المشروع: Phase 1 — vertical slice مُختبَر معملياً.** الأساس (DHCP + DNS +
-> forwarding/SNAT + حصص + blocklist + kill switch) يعمل على Linux lab. نسخة
-> Windows Service موجودة كهيكل تشغيل، لكن **data plane على Windows (WinDivert) لم
-> يُنفَّذ بعد**؛ التفاصيل والحدود في [docs/08-limits.md](docs/08-limits.md).
-> لا يوجد أي رقم أداء في هذا المستودع غير مأخوذ من قياس فعلي (`lab/bench-results.csv`).
+> **حالة المشروع: Phase 1 — vertical slice مُختبَر معملياً + لوحة سحابية منشورة.**
+> الأساس (DHCP + DNS + forwarding/SNAT + حصص + blocklist + kill switch) يعمل على
+> Linux lab. **الواجهة** منشورة على Cloudflare Pages:
+> <https://names-ui.pages.dev>، و**الـ API** Worker منفصل:
+> <https://names-cloud.yk445kauod.workers.dev>. نسخة Windows
+> Service موجودة كهيكل تشغيل، لكن **data plane على Windows (WinDivert) لم يُنفَّذ
+> بعد**؛ التفاصيل والحدود في [docs/08-limits.md](docs/08-limits.md). لا يوجد أي
+> رقم أداء في هذا المستودع غير مأخوذ من قياس فعلي (`lab/bench-results.csv`).
 
 ## الثوابت المعمارية
 
@@ -29,7 +32,20 @@ whitelist/blacklist، قطع كامل للشبكة أو لمجموعة أو لج
 4. NAMES يعمل SNAT ويعيد الترافيك إلى ZTE.
 5. الـ Access Points تفضل **bridged** (ZTE هو الراوتر/الـ AP؛ NAMES node على نفس الـ L2).
 
-التفاصيل وخطوات الطوارئ: [docs/04-deployment-zte.md](docs/04-deployment-zte.md).
+**Mode B اختياري:** NAMES يخاطب واجهة ZTE الويب (login + CSRF + مسارات DHCP
+قابلة للضبط) لتشغيل/إيقاف DHCP من اللوحة. لا يوجد API عام موحّد، لذلك اختبره على
+موديلك؛ الوضع A يظل الافتراضي. التفاصيل وخطوات الطوارئ:
+[docs/04-deployment-zte.md](docs/04-deployment-zte.md).
+
+## لوحة الويب
+
+- **السحابة (UI)**: `https://names-ui.pages.dev` — تدخل بـ `ADMIN_TOKEN`.
+- **السحابة (API)**: `https://names-cloud.yk445kauod.workers.dev` — Worker لا يقدّم HTML.
+- **محلياً**: `http://127.0.0.1:8080` بعد تشغيل `namesd` — تدخل بـ `api_token`.
+- كل الإعدادات من الواجهة: quota، DHCP، DNS، blocklist، datapath، ZTE، AI،
+  المجموعات، القواعد والجداول، تعديل الأجهزة، والتقارير/CSV.
+- الـ node يسحب السياسة من السحابة، ويرفع الحالة؛ الترافيك نفسه لا يمر عليها.
+- التفاصيل: [docs/09-cloud.md](docs/09-cloud.md).
 
 ## تشغيل سريع (Linux lab)
 
@@ -79,6 +95,8 @@ internal/
   quota/           daily counters + stages
   store/           SQLite
 web/               local dashboard (embedded)
+cloud/             Cloudflare Worker: control-plane API + AI proxy (no HTML)
+cloud-ui/          Cloudflare Pages: static dashboard (talks to cloud API)
 schema/            policy JSON Schema
 config/            sample policies + runtime configs
 lab/               E2E lab + benchmark
@@ -98,6 +116,7 @@ windows/           service install / watchdog / emergency scripts
 | [docs/06-privacy.md](docs/06-privacy.md) | PDPL 151/2020 + 816/2025 + DPIA |
 | [docs/07-lab-and-benchmark.md](docs/07-lab-and-benchmark.md) | التوبولوجيا، النتائج، القياس |
 | [docs/08-limits.md](docs/08-limits.md) | حدود النظام بصراحة |
+| [docs/09-cloud.md](docs/09-cloud.md) | اللوحة السحابية، الـ tokens، ربط الـ node، AI |
 | [LICENSES-THIRD-PARTY.md](LICENSES-THIRD-PARTY.md) | تراخيص كل مكوّن |
 
 ## الترخيص

@@ -81,6 +81,54 @@ flowchart LR
 - `/api/devices` يظهر الجهاز مع counters.
 - جرّب `block-device` ثم `blocked:false` وتأكد أن الترافيك يرجع.
 
+## 3.4 Mode B — التحكم في ZTE من الواجهة (اختياري)
+
+ZTE المنزلي/المكتبي **لا يسمح بتثبيت NAMES عليه**، ولا يوجد API عام مستقر. لذلك
+"دعم ZTE" يعنى واحداً من اثنين:
+
+1. **Mode A (الافتراضي والموصى به):** NAMES node على نفس الـ L2، وZTE راوتر
+   إنترنت فقط. هذا هو المسار المُختبَر.
+2. **Mode B (Adapter):** NAMES يكلّم **واجهة الويب الخاصة بالراوتر** عبر HTTP
+   إذا كانت المؤسسة تعرف مسارات DHCP ON/OFF لموديلها. هذا لا يثبت كوداً على
+   الراوتر، ولا يعتمد على استغلال ثغرات.
+
+### من لوحة الويب
+
+افتح تبويب **راوتر ZTE** واملأ:
+
+| الحقل | المعنى |
+|---|---|
+| `enabled` | تفعيل الـ adapter |
+| `base_url` | `http://192.168.1.1` |
+| `username` | مستخدم الراوتر |
+| `password` | يُفضّل تركه فارغاً واستخدام `ZTE_PASSWORD` على الـ node |
+| `dhcp_on_path` | مسار POST الذي يشغّل DHCP (يختلف حسب الموديل) |
+| `dhcp_off_path` | مسار POST الذي يوقفه |
+| `login_path` | صفحة login (مثلاً `/` أو `/login`). اتركه فارغاً لـ Basic Auth |
+| `login_action` | قيمة `action` في POST (افتراضي `login`) |
+| `username_field` | اسم حقل المستخدم (افتراضي `Username`) |
+| `password_field` | اسم حقل كلمة المرور (افتراضي `Password`) |
+| `csrf_field` | اسم input مخفي يحمل token (مثلاً `Frm_Logintoken`) |
+| `auto_restore_dhcp` | عند الطوارئ، أعد تشغيل DHCP على ZTE تلقائياً |
+
+- عند ضبط `login_path`، يعمل الـ adapter **login مرة واحدة** ويحفظ
+  session cookie في `cookiejar`، ثم يعيد استخدامها لـ DHCP ON/OFF.
+- زر **اختبار الاتصال** ينفّذ login (إن كان مضبوطاً) ثم `GET /`.
+- زر **تشغيل/إيقاف DHCP** يرسل `POST` بالمسار المحدد.
+- أسماء الحقول ومسار login تختلف بين F660/F670/H298A؛ راجع HTML صفحة
+  الراوتر أو Network tab في المتصفح واضبطها. لو فشل login رغم ذلك، استخدم
+  Mode A ولا تعتمد على Mode B.
+
+> **لا تدّعي أن Mode B يعمل على كل ZTE.** اختبره على الموديل نفسه. الافتراضي
+> الآمن هو Mode A.
+
+### ZTE كـ Access Point
+
+- وصّل ZTE LAN → LAN بالسويتش، وعطّل DHCP عليه، واستخدم SSID بوضع bridge.
+- NAMES لا يدير SSID/قنوات Wi-Fi؛ هذا يظل على ZTE/الـ AP.
+- شبكة الضيوف المعزولة (Guest VLAN) لا تمر على NAMES؛ ادمجها أو اجعل لها node
+  منفصل.
+
 ## 4. لماذا SNAT إلزامي
 
 بدون masquerade:
@@ -132,7 +180,7 @@ flowchart LR
 
 ## 6. حدود ZTE المعلنة
 
-- **لا API** → لا Mode B (قوائم/queues على الراوتر).
+- **لا API عام مستقر** → Mode B محدود بمسارات DHCP التي يوفّرها الموديل؛ لا قوائم/queues على الراوتر.
 - **لا نتحكم في Wi-Fi** من NAMES؛ الـ SSID/الـ AP يظلان على ZTE.
 - **Guest network معزولة** لا تمر على NAMES؛ يجب دمجها أو تعطيلها.
 - بعض موديلات ZTE تفرض DNS خاصاً بها على العملاء؛ عطّل "DNS override" أو

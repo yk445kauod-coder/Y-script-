@@ -40,6 +40,7 @@ type Settings struct {
 	DataPath      DataPath     `json:"datapath"`
 	API           APISettings  `json:"api"`
 	DHCP          DHCPSettings `json:"dhcp"`
+	ZTE           ZTESettings  `json:"zte"`
 }
 
 type QuotaLimits struct {
@@ -80,6 +81,24 @@ type DHCPSettings struct {
 	Gateway    string `json:"gateway"`
 	DNSServer  string `json:"dns_server"`
 	LeaseHours int    `json:"lease_hours"`
+}
+
+// ZTESettings is the Mode B adapter configuration. Passwords should normally
+// come from the ZTE_PASSWORD environment variable; the field exists for
+// lab/offline deployments and is stored locally only.
+type ZTESettings struct {
+	Enabled         bool   `json:"enabled"`
+	BaseURL         string `json:"base_url"`
+	Username        string `json:"username"`
+	Password        string `json:"password,omitempty"`
+	LoginPath       string `json:"login_path,omitempty"`
+	LoginAction     string `json:"login_action,omitempty"`
+	UsernameField   string `json:"username_field,omitempty"`
+	PasswordField   string `json:"password_field,omitempty"`
+	CSRFField       string `json:"csrf_field,omitempty"`
+	DHCPOnPath      string `json:"dhcp_on_path,omitempty"`
+	DHCPOffPath     string `json:"dhcp_off_path,omitempty"`
+	AutoRestoreDHCP bool   `json:"auto_restore_dhcp,omitempty"`
 }
 
 type Group struct {

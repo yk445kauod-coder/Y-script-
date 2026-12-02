@@ -1,0 +1,10 @@
+name = "names-cloud"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "NAMES_KV"
+id = "8ef2cce9bbf7450ba7766c1f7153e390"
+
+[ai]
+binding = "AI"

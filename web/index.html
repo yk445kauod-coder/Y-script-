@@ -2,318 +2,758 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NAMES — لوحة التحكم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#101a16; --muted:#5d6b63; --paper:#f4f2ea; --card:#fffdf7;
-    --line:#e2ddd0; --accent:#0e6b4f; --accent-2:#d9efe6; --danger:#a92a1e;
-    --danger-2:#f8e3df; --amber:#9a5b00; --amber-2:#fbeed2;
-    --shadow:0 1px 2px rgba(16,26,22,.06),0 8px 24px rgba(16,26,22,.05);
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:radial-gradient(1100px 500px at 100% -10%, #e7f3ec 0%, transparent 60%), var(--paper);
-    color:var(--ink); font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,system-ui,sans-serif;
-    font-size:15px; line-height:1.6;
-  }
-  .wrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
-  header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-  .brand{display:flex;align-items:baseline;gap:10px}
-  .brand b{font-size:26px;letter-spacing:.14em;font-weight:800}
-  .brand span{color:var(--muted);font-size:13px}
-  .pills{display:flex;gap:8px;margin-inline-start:auto;flex-wrap:wrap}
-  .pill{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
-    border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--muted);box-shadow:var(--shadow)}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-2)}
-  .dot.bad{background:var(--danger);box-shadow:0 0 0 3px var(--danger-2)}
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
-  .stat .k{color:var(--muted);font-size:12.5px;margin-bottom:2px}
-  .stat .v{font-size:26px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-  .stat .v small{font-size:13px;font-weight:500;color:var(--muted);margin-inline-start:4px}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
-  .panel-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
-  .panel-h h2{margin:0;font-size:15.5px;font-weight:700}
-  .panel-h .sub{color:var(--muted);font-size:12.5px;margin-inline-start:auto}
-  .panel-b{padding:16px 18px}
-  .kill{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-  .kill .txt{flex:1;min-width:240px}
-  .kill h3{margin:0 0 4px;font-size:18px}
-  .kill p{margin:0;color:var(--muted);font-size:13px;max-width:560px}
-  button{font-family:inherit;cursor:pointer}
-  .big{border:0;border-radius:14px;padding:18px 28px;font-size:16.5px;font-weight:750;color:#fff;background:var(--danger);
-    box-shadow:0 10px 24px rgba(169,42,30,.25);transition:transform .06s ease, filter .15s ease}
-  .big:hover{filter:brightness(1.05)} .big:active{transform:translateY(1px)}
-  .big.on{background:var(--accent);box-shadow:0 10px 24px rgba(14,107,79,.25)}
-  .big[disabled]{opacity:.6;cursor:wait}
-  .meta{color:var(--muted);font-size:12.5px;margin-top:8px;font-variant-numeric:tabular-nums}
-  table{width:100%;border-collapse:collapse}
-  th,td{text-align:right;padding:11px 18px;border-bottom:1px solid var(--line);vertical-align:middle}
-  th{font-size:11.5px;letter-spacing:.04em;color:var(--muted);font-weight:650;text-transform:uppercase;background:#fbf9f2}
-  tr:last-child td{border-bottom:0}
-  td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--muted)}
-  .dev{display:flex;flex-direction:column;gap:1px}
-  .dev b{font-weight:650;font-size:14px}
-  .dev small{color:var(--muted);font-size:12px}
-  .bar{height:7px;border-radius:99px;background:#eee9dd;overflow:hidden;min-width:110px}
-  .bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
-  .bar i.warn{background:#d08a00}.bar i.hot{background:var(--danger)}
-  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:650;border:1px solid transparent}
-  .badge.ok{background:var(--accent-2);color:var(--accent)}
-  .badge.throttle{background:var(--amber-2);color:var(--amber)}
-  .badge.block{background:var(--danger-2);color:var(--danger)}
-  .badge.gray{background:#efede5;color:var(--muted)}
-  .switch{border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 12px;font-size:12.5px;font-weight:650;color:var(--ink)}
-  .switch.on{border-color:#f0c7c1;background:var(--danger-2);color:var(--danger)}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .list{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;min-height:28px}
-  .chip{display:inline-flex;align-items:center;gap:6px;background:#f2efe6;border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:12.5px}
-  .chip button{border:0;background:none;color:var(--muted);font-size:14px;line-height:1;padding:0 1px}
-  .chip button:hover{color:var(--danger)}
-  .add{display:flex;gap:8px;margin-top:12px}
-  .add input{flex:1;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-family:inherit;font-size:13.5px;background:#fff;color:var(--ink)}
-  .add input:focus{outline:2px solid var(--accent-2);border-color:var(--accent)}
-  .add button{border:0;border-radius:9px;padding:9px 14px;background:var(--ink);color:#fff;font-weight:650;font-size:13px}
-  .events{max-height:300px;overflow:auto}
-  .ev{display:flex;gap:10px;padding:9px 18px;border-bottom:1px solid var(--line);font-size:13px;align-items:baseline}
-  .ev:last-child{border-bottom:0}
-  .ev time{color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:ui-monospace,monospace}
-  .ev .kind{font-weight:650;white-space:nowrap}
-  .ev .detail{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .empty{color:var(--muted);font-size:13px;padding:8px 0}
-  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:26px;line-height:1.9}
-  .modal{position:fixed;inset:0;background:rgba(16,26,22,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
-  .modal.show{display:flex}
-  .modal .box{background:var(--card);border-radius:16px;padding:24px;max-width:400px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.25)}
-  .modal h3{margin:0 0 6px;font-size:18px}
-  .modal p{margin:0 0 14px;color:var(--muted);font-size:13px}
-  .modal input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-family:inherit;font-size:14px}
-  .modal button{width:100%;margin-top:10px;border:0;border-radius:9px;padding:11px;background:var(--accent);color:#fff;font-weight:700;font-size:14px}
-  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;
-    padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:20;max-width:90vw}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}
-    table{display:block;overflow-x:auto} th,td{padding:10px 12px}}
-  @media (max-width:520px){.grid{grid-template-columns:1fr 1fr}.brand b{font-size:22px}}
+:root{
+  --paper:#f2eee3; --paper-2:#e9e3d4; --ink:#12110f; --muted:#6f685b;
+  --line:#12110f; --line-soft:#c9c1b1; --white:#fffdf7;
+  --blue:#1f4bff; --orange:#ff5a1f; --green:#087a52; --red:#c51f2b; --yellow:#a86b00;
+  --shadow:4px 4px 0 var(--ink);
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --sans:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--paper)}
+body{
+  margin:0;min-height:100vh;color:var(--ink);font-family:var(--sans);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(to right,rgba(18,17,15,.055) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(18,17,15,.055) 1px,transparent 1px);
+  background-size:32px 32px;background-attachment:fixed;
+}
+a{color:var(--blue)}
+button{font-family:inherit}
+.app{display:grid;grid-template-columns:276px minmax(0,1fr);min-height:100vh}
+aside{
+  background:var(--ink);color:var(--paper);padding:24px 18px 20px;position:sticky;top:0;
+  height:100vh;display:flex;flex-direction:column;border-left:1px solid #000;
+}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.logo{
+  width:50px;height:50px;border:2px solid var(--paper);background:var(--orange);color:var(--ink);
+  display:grid;place-items:center;font-size:28px;font-weight:800;line-height:1;
+  box-shadow:4px 4px 0 var(--paper);flex:none;
+}
+.brand b{font-size:24px;letter-spacing:.14em;line-height:1;display:block}
+.brand small{display:block;color:#a9a294;font-family:var(--mono);font-size:9px;letter-spacing:.13em;margin-top:5px}
+.rail-note{
+  display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;
+  letter-spacing:.12em;color:#a9a294;border-top:1px solid #38352e;border-bottom:1px solid #38352e;
+  padding:10px 0;margin-bottom:18px;
+}
+.dot{width:7px;height:7px;background:#45d483;display:inline-block;box-shadow:0 0 0 3px #45d48322}
+nav{display:flex;flex-direction:column;gap:6px}
+nav button{
+  display:flex;align-items:center;gap:11px;background:transparent;border:1px solid transparent;
+  color:#c9c1b1;padding:10px 11px;cursor:pointer;font-size:13.5px;font-weight:500;
+  text-align:right;width:100%;transition:background .15s,color .15s,transform .15s;
+}
+nav button:hover{background:#24211b;color:var(--paper)}
+nav button.on{background:var(--orange);border-color:var(--ink);color:var(--ink);font-weight:700;box-shadow:3px 3px 0 var(--paper)}
+nav .ico{width:20px;text-align:center;font-size:15px;opacity:.8}
+nav button.on .ico{opacity:1}
+.sidefoot{margin-top:auto;color:#8e8779;font-size:10px;line-height:1.7;padding-top:18px;border-top:1px solid #38352e;font-family:var(--mono)}
+.sidefoot .tag{color:#b9b1a1}
+main{padding:26px clamp(18px,4vw,52px) 70px;max-width:1520px;width:100%;margin:0 auto;min-width:0}
+header.top{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:22px;
+  margin-bottom:26px;padding-bottom:16px;border-bottom:2px solid var(--ink);flex-wrap:wrap;
+}
+.eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
+h1{font-size:clamp(32px,4.4vw,54px);line-height:.95;margin:0;font-weight:700;letter-spacing:-.055em}
+.sub{color:var(--muted);font-size:11px;font-family:var(--mono);letter-spacing:.02em;margin-top:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{
+  border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);padding:9px 13px;
+  cursor:pointer;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;
+  border-radius:2px;box-shadow:2px 2px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s;
+  white-space:nowrap;
+}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.danger{background:var(--red);color:#fff}
+.btn.ok{background:var(--green);color:#fff}
+.btn.ghost{background:transparent;border-color:var(--line-soft);box-shadow:none}
+.btn.ghost:hover{background:var(--white);border-color:var(--ink)}
+.btn.small{padding:5px 8px;font-size:10.5px;box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+.card{
+  background:rgba(255,253,247,.78);border:1.5px solid var(--ink);border-radius:2px;
+  padding:19px;box-shadow:var(--shadow);min-width:0;
+}
+.card h2{
+  font-size:13px;margin:0 0 14px;display:flex;justify-content:space-between;align-items:center;
+  gap:10px;font-weight:700;letter-spacing:-.01em;padding-bottom:9px;border-bottom:1px solid var(--line-soft);
+}
+
+.hero{
+  display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:end;margin-bottom:18px;
+  background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:6px 6px 0 var(--orange);
+}
+.hero .eyebrow{color:#a9a294}
+.hero-status{font-size:clamp(34px,4.4vw,58px);line-height:.95;font-weight:700;letter-spacing:-.06em;margin:6px 0 8px}
+.hero .hint{color:#b9b1a1;max-width:46ch}
+.hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-right:1px solid #38352e;padding-right:22px}
+.hero-meta b{display:block;font-family:var(--mono);font-size:13px;color:var(--paper);margin-top:4px;direction:ltr;text-align:right}
+.hero-meta .tag{color:#a9a294}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero-meta{border-right:0;border-top:1px solid #38352e;padding:16px 0 0}}
+
+.kpi{font-size:clamp(30px,3vw,42px);font-weight:700;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums;margin:5px 0 4px}
+.muted{color:var(--muted)}
+.small{font-size:11px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:12px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:rgba(255,253,247,.55);border:1.5px solid var(--ink)}
+th,td{padding:10px 9px;border-bottom:1px solid var(--line-soft);text-align:right;vertical-align:middle}
+th{background:var(--ink);color:var(--paper);font-family:var(--mono);font-weight:500;font-size:9px;letter-spacing:.1em;text-transform:uppercase;border-bottom:0}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(255,90,31,.07)}
+.pill{
+  display:inline-block;padding:2px 7px;border-radius:0;font-size:9.5px;border:1px solid var(--ink);
+  color:var(--ink);font-family:var(--mono);font-weight:600;text-transform:uppercase;letter-spacing:.03em;background:var(--paper)
+}
+.pill.ok{background:#d7f3e6;color:#075c3b;border-color:var(--green)}
+.pill.warn{background:#ffe9b8;color:#6b4700;border-color:var(--yellow)}
+.pill.bad{background:#ffd9dc;color:#8b1018;border-color:var(--red)}
+.bar{height:10px;background:var(--white);border:1px solid var(--ink);overflow:hidden;min-width:80px;flex:1}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .4s}
+label{display:block;font-size:9.5px;color:var(--muted);margin:0 0 6px;font-family:var(--mono);letter-spacing:.07em;text-transform:uppercase;font-weight:600}
+input,select,textarea{
+  width:100%;background:var(--white);border:1.5px solid var(--ink);color:var(--ink);
+  border-radius:2px;padding:9px 10px;font-family:var(--sans);font-size:13px;outline:none;
+  box-shadow:inset 2px 2px 0 rgba(18,17,15,.06);
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:var(--ink)}
+textarea{min-height:130px;resize:vertical;line-height:1.6;direction:ltr;text-align:left;font-family:var(--mono);font-size:11.5px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.formgrid .full{grid-column:1/-1}
+.check{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:12px;margin-top:20px}
+.check input{width:15px;height:15px;accent-color:var(--orange);box-shadow:none}
+.hint{font-size:10.5px;color:var(--muted);margin-top:5px;line-height:1.65}
+.overlay{position:fixed;inset:0;background:rgba(18,17,15,.82);display:grid;place-items:center;z-index:50;padding:20px;backdrop-filter:blur(3px)}
+.modal{
+  width:min(620px,100%);background:var(--paper);border:2px solid var(--ink);border-radius:2px;
+  padding:26px;box-shadow:10px 10px 0 var(--orange);position:relative;z-index:1;max-height:92vh;overflow:auto;
+}
+.modal h2{margin:0 0 8px;font-size:28px;letter-spacing:-.04em}
+.toast{
+  position:fixed;bottom:22px;left:22px;background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);
+  padding:12px 15px;z-index:80;opacity:0;transform:translateY(10px);transition:.22s;max-width:420px;
+  box-shadow:5px 5px 0 var(--orange);font-size:12.5px;
+}
+.toast.show{opacity:1;transform:none}
+.toast.err{background:var(--red);color:#fff;box-shadow:5px 5px 0 var(--ink)}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{background:var(--white);border:1.5px solid var(--ink);color:var(--ink);padding:7px 11px;cursor:pointer;font-size:11px;font-weight:600;border-radius:2px}
+.tabs button.on{background:var(--ink);color:var(--paper)}
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
+.mono{font-family:var(--mono);direction:ltr;text-align:left;font-size:11px}
+pre{background:var(--ink);color:#e9e3d4;border:1.5px solid var(--ink);border-radius:2px;padding:12px;overflow:auto;font-size:11px;line-height:1.6;font-family:var(--mono)}
+.tag{font-size:10px;color:var(--muted);font-family:var(--mono);letter-spacing:.01em}
+.empty{padding:26px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed var(--line-soft);background:rgba(255,253,247,.35)}
+h2 .tag{font-weight:400}
+#login{background:radial-gradient(circle at 18% 16%,rgba(255,90,31,.2),transparent 38%),var(--ink)}
+#login::before{
+  content:"NAMES";position:fixed;inset:auto auto 2vh 2vw;font-size:22vw;line-height:.8;font-weight:800;
+  color:rgba(242,238,227,.045);letter-spacing:-.08em;pointer-events:none;z-index:0;direction:ltr;
+}
+#login .modal{width:min(460px,100%);box-shadow:12px 12px 0 var(--orange)}
+#login .modal h2{font-size:38px}
+#login .modal p{line-height:1.7}
+@media(max-width:1050px){.two{grid-template-columns:1fr}}
+@media(max-width:860px){
+  .app{grid-template-columns:1fr}
+  aside{position:sticky;top:0;height:auto;z-index:40;padding:14px 14px 12px;border-left:0;border-bottom:2px solid var(--ink)}
+  .brand{margin-bottom:12px}.logo{width:40px;height:40px;font-size:22px;box-shadow:3px 3px 0 var(--paper)}
+  .brand b{font-size:20px}.rail-note{display:none}
+  nav{flex-direction:row;overflow:auto;gap:5px;padding-bottom:2px}
+  nav button{white-space:nowrap;width:auto;padding:8px 10px;font-size:12px}
+  nav button.on{box-shadow:2px 2px 0 var(--paper)}
+  .sidefoot{display:none}
+  main{padding:20px 14px 56px}
+  header.top{align-items:flex-start}
+  h1{font-size:34px}
+  .actions{width:100%}
+  .actions .btn{flex:1;justify-content:center}
+  .modal{padding:20px;box-shadow:6px 6px 0 var(--orange)}
+  .card{padding:15px}
+}
+
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand"><b>NAMES</b><span>إدارة الوصول للإنترنت</span></div>
-    <div class="pills">
-      <span class="pill"><span id="healthDot" class="dot"></span><span id="healthTxt">جارٍ الاتصال</span></span>
-      <span class="pill">الوضع: <b id="mode">—</b></span>
-      <span class="pill">مدة التشغيل: <b id="uptime">—</b></span>
+<div id="login" class="overlay">
+  <form class="modal" onsubmit="login(event)">
+    <h2>دخول NAMES</h2>
+    <p class="muted small">أدخل Admin Token الخاص بالبوابة. يُخزَّن في هذا المتصفح فقط.</p>
+    <label>Admin Token</label>
+    <input id="tokenInput" type="password" autocomplete="current-password" placeholder="Bearer token">
+    <div class="row" style="margin-top:14px">
+      <button class="btn primary" type="submit">دخول</button>
+      <span id="loginErr" class="small" style="color:var(--bad)"></span>
     </div>
-  </header>
-
-  <section class="grid">
-    <div class="stat"><div class="k">أجهزة معروفة</div><div class="v" id="sDevices">—</div></div>
-    <div class="stat"><div class="k">مقطوعة الآن</div><div class="v" id="sBlocked">—</div></div>
-    <div class="stat"><div class="k">مبطّأة الآن</div><div class="v" id="sThrottled">—</div></div>
-    <div class="stat"><div class="k">استهلاك اليوم</div><div class="v" id="sTraffic">—</div></div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-h"><h2>زر القطع العام</h2><span class="sub" id="netState">—</span></div>
-    <div class="panel-b kill">
-      <div class="txt">
-        <h3 id="killTitle">الشبكة تعمل</h3>
-        <p>قطع الإنترنت عن كل الأجهزة المارة عبر NAMES. الأجهزة تحتفظ بعناوينها، ويتوقف التوجيه فقط. القرار يُطبَّق على طبقة البيانات فوراً.</p>
-        <div class="meta" id="killMeta"></div>
-      </div>
-      <button class="big" id="killBtn">قطع الشبكة</button>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-h"><h2>الأجهزة</h2><span class="sub" id="devSub">—</span></div>
-    <div id="devWrap"><div class="panel-b empty">لا توجد أجهزة بعد. أول lease من DHCP هيظهر هنا.</div></div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-h"><h2>القوائم</h2><span class="sub">whitelist / blacklist على مستوى الدومين</span></div>
-    <div class="panel-b cols">
-      <div>
-        <b style="font-size:13.5px">محجوبة (blacklist)</b>
-        <div class="list" id="blockList"></div>
-        <div class="add"><input id="blockInput" placeholder="example.com" autocomplete="off"><button data-add="block">حجب</button></div>
-      </div>
-      <div>
-        <b style="font-size:13.5px">مسموحة (whitelist)</b>
-        <div class="list" id="allowList"></div>
-        <div class="add"><input id="allowInput" placeholder="school.example" autocomplete="off"><button data-add="allow">سماح</button></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-h"><h2>الأحداث</h2><span class="sub">آخر 100 حدث</span></div>
-    <div class="events" id="events"><div class="panel-b empty">—</div></div>
-  </section>
-
-  <footer>
-    NAMES — لا يتم فك تشفير الترافيك ولا قراءة المحتوى. تُخزَّن عدّادات تجميعية فقط،<br>
-    ومدة الاحتفاظ قابلة للضبط من السياسة.
-  </footer>
+  </form>
 </div>
 
-<div class="modal" id="tokenModal">
-  <div class="box">
-    <h3>دخول لوحة التحكم</h3>
-    <p>أدخل admin token الموجود في <code>names.json</code>. يُحفظ في هذا المتصفح فقط.</p>
-    <input id="tokenInput" type="password" placeholder="API token" autocomplete="off">
-    <button id="tokenSave">دخول</button>
+<div id="app" class="app" hidden>
+  <aside>
+    <div class="brand"><div class="logo">N</div><div><b>NAMES</b><small>NETWORK ACCESS / MGMT</small></div></div>
+    <div class="rail-note"><span class="dot"></span> LOCAL-FIRST GATEWAY</div>
+    <nav id="nav"></nav>
+    <div class="sidefoot">
+      <div id="sideVersion" class="tag"></div>
+      <div class="tag" style="margin-top:6px">Privacy by design: كميات البيانات فقط، بدون فحص محتوى.</div>
+    </div>
+  </aside>
+  <main>
+    <header class="top">
+      <div><div class="eyebrow">NAMES / CONTROL PLANE</div><h1 id="title">نظرة عامة</h1><div class="sub" id="subtitle">NAMES gateway</div></div>
+      <div class="actions">
+        <button class="btn ghost" onclick="loadAll()">تحديث</button>
+        <button class="btn danger" onclick="networkBlock(true)">قطع الشبكة</button>
+        <button class="btn ok" onclick="networkBlock(false)">استعادة الشبكة</button>
+        <button class="btn danger" onclick="emergency()">طوارئ</button>
+      </div>
+    </header>
+    <section id="view"></section>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<div id="modal" class="overlay" hidden>
+  <div class="modal">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <div class="row" style="margin-top:18px">
+      <button class="btn primary" id="modalSave">حفظ</button>
+      <button class="btn ghost" onclick="closeModal()">إلغاء</button>
+    </div>
   </div>
 </div>
-<div class="toast" id="toast"></div>
-
 <script>
-const $ = (s) => document.querySelector(s);
-const tokenKey = "names_token";
-let token = localStorage.getItem(tokenKey) || "";
-let state = { blocked: false };
+const API = window.NAMES_API_BASE || "";
+const NAV = [
+  ["overview","نظرة عامة","▦"],
+  ["devices","الأجهزة","▤"],
+  ["groups","المجموعات","◫"],
+  ["rules","القواعد والجداول","⌘"],
+  ["policy","السياسة والإعداد","⚙"],
+  ["reports","التقارير","▥"],
+  ["blocklist","القوائم","☷"],
+  ["ai","مساعد AI","✦"],
+  ["zte","راوتر ZTE","⌂"],
+  ["events","الأحداث","◷"]
+];
+let token = localStorage.getItem("names_token") || "";
+const state = {view:"overview",status:null,devices:[],block:[],allow:[],events:[],policy:null,providers:[],zte:null,reports:null,deviceFilter:""};
 
-function fmtBytes(n){
-  if(!n) return "0";
-  const u=["B","KB","MB","GB","TB"]; let i=0, x=n;
-  while(x>=1024 && i<u.length-1){x/=1024;i++}
-  return (i? x.toFixed(x>=10?1:2):x) + " " + u[i];
-}
-function fmtUptime(s){
-  s=Math.max(0,Math.floor(s||0));
-  const d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
-  if(d) return d+"ي "+h+"س";
-  if(h) return h+"س "+m+"د";
-  return m+"د";
-}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fmtBytes(n){n=Number(n||0);if(n<1024)return n+" B";const u=["KB","MB","GB","TB"];let i=-1;do{n/=1024;i++}while(n>=1024&&i<u.length-1);return n.toFixed(n<10?2:1)+" "+u[i];}
+function bstr(n){return `<span dir="ltr">${fmtBytes(n)}</span>`;}
+function toast(msg,err){const t=document.getElementById("toast");t.textContent=msg;t.className="toast show"+(err?" err":"");clearTimeout(t._h);t._h=setTimeout(()=>t.className="toast",3800);}
+function showLogin(){document.getElementById("login").hidden=false;document.getElementById("app").hidden=true;}
+function login(e){e.preventDefault();token=document.getElementById("tokenInput").value.trim();if(!token){return}localStorage.setItem("names_token",token);boot();}
+function logout(){localStorage.removeItem("names_token");token="";showLogin();}
 
-async function api(path, opts={}){
-  const headers = Object.assign({"Content-Type":"application/json"}, opts.headers||{});
-  if(token) headers["Authorization"] = "Bearer "+token;
-  const r = await fetch(path, Object.assign({}, opts, {headers}));
-  if(r.status===401){ $("#tokenModal").classList.add("show"); throw new Error("unauthorized"); }
-  const body = await r.json().catch(()=>({}));
-  if(!r.ok) throw new Error(body.error||("HTTP "+r.status));
-  return body;
+async function api(path,opts={}){
+  const headers=Object.assign({},opts.headers||{});
+  if(token)headers.Authorization="Bearer "+token;
+  const r=await fetch(API+path,Object.assign({},opts,{headers}));
+  if(r.status===401){showLogin();throw new Error("unauthorized");}
+  const ct=r.headers.get("content-type")||"";
+  const data=ct.includes("application/json")?await r.json():await r.text();
+  if(!r.ok)throw new Error(data&&data.error?data.error:(r.status+" "+r.statusText));
+  return data;
 }
 
-async function refresh(){
+async function boot(){
   try{
-    const [st, devs, lists, evs] = await Promise.all([
-      api("/api/status"), api("/api/devices"), api("/api/blocklist"), api("/api/events?limit=100")
+    const st=await api("/api/status");
+    document.getElementById("login").hidden=true;
+    document.getElementById("app").hidden=false;
+    state.status=st;
+    await loadAll();
+  }catch(e){if(e.message!=="unauthorized"){document.getElementById("loginErr").textContent=e.message;showLogin();}}
+}
+
+function renderNav(){
+  document.getElementById("nav").innerHTML=NAV.map(([id,label,ico])=>`<button class="${state.view===id?"on":""}" onclick="go('${id}')"><span class="ico">${ico}</span>${label}</button>`).join("");
+}
+function go(v){state.view=v;renderNav();render();}
+
+async function loadAll(){
+  try{
+    const [st,devices,bl,events,policy,ai,zte,reports]=await Promise.all([
+      api("/api/status"),api("/api/devices"),api("/api/blocklist"),api("/api/events?limit=100"),
+      api("/api/policy"),api("/api/ai/providers").catch(()=>({providers:[]})),api("/api/zte").catch(()=>({error:"zte unavailable"})),
+      api("/api/reports?days=7").catch(()=>({days:0,rows:[]}))
     ]);
-    state.blocked = st.network_blocked;
-    $("#healthDot").className = "dot" + (st.datapath_ok ? "" : " bad");
-    $("#healthTxt").textContent = st.datapath_ok ? "طبقة البيانات تعمل" : "طبقة البيانات متعطلة";
-    $("#mode").textContent = st.mode || "—";
-    $("#uptime").textContent = fmtUptime(st.uptime_seconds);
-    $("#sDevices").textContent = st.devices ?? 0;
-    $("#sBlocked").textContent = st.blocked ?? 0;
-    $("#sThrottled").textContent = st.throttled ?? 0;
-    const total = (devs||[]).reduce((a,d)=>a+d.down+d.up,0);
-    $("#sTraffic").innerHTML = fmtBytes(total).replace(" "," <small>") + (total?"</small>":"");
-    $("#netState").textContent = state.blocked ? "مقطوعة" : "تعمل";
-    $("#killTitle").textContent = state.blocked ? "الشبكة مقطوعة" : "الشبكة تعمل";
-    const kb = $("#killBtn");
-    kb.textContent = state.blocked ? "إرجاع الشبكة" : "قطع الشبكة";
-    kb.classList.toggle("on", state.blocked);
-    renderDevices(devs||[]);
-    renderLists(lists);
-    renderEvents(evs||[]);
-  }catch(e){
-    $("#healthDot").className="dot bad"; $("#healthTxt").textContent="تعذّر الاتصال بالخدمة";
-  }
+    state.status=st;state.devices=devices||[];state.block=bl.block||[];state.allow=bl.allow||[];
+    state.events=events||[];state.policy=policy;state.providers=ai.providers||[];state.zte=zte;state.reports=reports;
+    document.getElementById("sideVersion").textContent="v"+(st.version||"")+" · "+(st.mode||"");
+    document.getElementById("subtitle").textContent=(st.mode||"")+" · السياسة "+(st.policy_version||"")+" · اليوم "+(st.today||"");
+    render();
+  }catch(e){toast(e.message,true);}
 }
 
-function renderDevices(devs){
-  const wrap = $("#devWrap");
-  if(!devs.length){ wrap.innerHTML = '<div class="panel-b empty">لا توجد أجهزة بعد. أول lease من DHCP هيظهر هنا.</div>'; return; }
-  $("#devSub").textContent = devs.length + " جهاز";
-  const rows = devs.map(d=>{
-    const pct = Math.min(100, Math.max(0, d.quota_pct||0));
-    const cls = pct>=100?"hot":pct>=80?"warn":"";
-    const stage = d.stage==="block"?'<span class="badge block">مقطوع</span>':
-                  d.stage==="throttle"?'<span class="badge throttle">مبطّأ</span>':
-                  '<span class="badge ok">طبيعي</span>';
+function render(){
+  renderNav();
+  const v=state.view;
+  document.getElementById("title").textContent=(NAV.find(x=>x[0]===v)||["","نظرة عامة"])[1];
+  const el=document.getElementById("view");
+  if(v==="overview")el.innerHTML=viewOverview();
+  else if(v==="devices")el.innerHTML=viewDevices();
+  else if(v==="groups")el.innerHTML=viewGroups();
+  else if(v==="rules")el.innerHTML=viewRules();
+  else if(v==="policy")el.innerHTML=viewPolicy();
+  else if(v==="reports")el.innerHTML=viewReports();
+  else if(v==="blocklist")el.innerHTML=viewBlocklist();
+  else if(v==="ai")el.innerHTML=viewAI();
+  else if(v==="zte")el.innerHTML=viewZTE();
+  else if(v==="events")el.innerHTML=viewEvents();
+  if(v==="policy")fillPolicyForm();
+  if(v==="zte")fillZTEForm();
+}
+
+function statCard(title,value,sub,cls){return `<div class="card"><div class="muted small">${title}</div><div class="kpi ${cls||""}">${value}</div><div class="small muted">${sub||""}</div></div>`;}
+function viewOverview(){
+  const s=state.status||{};
+  const devs=state.devices||[];
+  const blocked=devs.filter(d=>d.blocked).length;
+  const down=devs.reduce((a,d)=>a+Number(d.down||0),0);
+  const up=devs.reduce((a,d)=>a+Number(d.up||0),0);
+  const traffic=bstr(down+up), detail=`<span dir="ltr">↓ ${fmtBytes(down)} · ↑ ${fmtBytes(up)}</span>`;
+  const online=!s.network_blocked;
+  return `
+  <div class="hero card">
+    <div>
+      <div class="eyebrow">GATEWAY / ${esc(s.mode||"")} / ${esc(s.today||"")}</div>
+      <div class="hero-status">${online?"الشبكة تعمل":"الشبكة مقطوعة"}</div>
+      <div class="hint">${online?"المرور يمر عبر البوابة ويُحسب لكل جهاز. القرارات تُطبَّق محلياً حتى لو انقطعت السحابة.":"كل الأجهزة محجوبة الآن. استخدم «استعادة الشبكة» أو زر الطوارئ للرجوع للوضع الطبيعي."}</div>
+    </div>
+    <div class="hero-meta">
+      <div><span class="tag">FAIL MODE</span><b>${esc(s.fail_mode||"—")}</b></div>
+      <div><span class="tag">POLICY</span><b>${esc(s.policy_version||"—")}</b></div>
+      <div><span class="tag">DEVICES</span><b>${devs.length}</b></div>
+      <div><span class="tag">DATAPATH</span><b>${s.datapath_ok?"OK":"CHECK"}</b></div>
+    </div>
+  </div>
+  <div class="grid">
+    ${statCard("الأجهزة",devs.length,"مكتشفة الآن")}
+    ${statCard("حركة اليوم",traffic,detail)}
+    ${statCard("محظورة",blocked,"جهاز/مجموعة")}
+    ${statCard("مبطّئة",s.throttled||0,"بعد حد الحصة")}
+    ${statCard("قطع الشبكة",s.network_blocked?"مقطوعة":"طبيعية",s.network_blocked?"كل الأجهزة":"المرور مسموح",s.network_blocked?"bad":"")}
+  </div>
+  <div class="card">
+    <h2>الأجهزة الآن <span class="tag">${esc(s.today||"")}</span></h2>
+    ${deviceTable(devs)}
+  </div>`;
+}
+
+function deviceTable(devs){
+  const q=(state.deviceFilter||"").trim().toLowerCase();
+  if(q)devs=devs.filter(d=>[d.name,d.id,d.mac,d.ip,d.group,d.user].some(x=>String(x||"").toLowerCase().includes(q)));
+  if(!devs.length)return `<div class="empty">لا توجد أجهزة مطابقة.</div>`;
+  return `<div style="overflow:auto"><table><thead><tr><th>الجهاز</th><th>IP / MAC</th><th>المجموعة</th><th>الاستهلاك</th><th>الحصة</th><th>الحالة</th><th></th></tr></thead><tbody>
+  ${devs.map(d=>{
+    const pct=Math.max(0,Math.min(100,Number(d.quota_pct||0)));
+    const stage=d.stage||"ok";
+    const cls=stage==="block"?"bad":stage==="throttle"?"warn":"ok";
     return `<tr>
-      <td><div class="dev"><b>${esc(d.name||d.id)}</b><small>${esc(d.ip||"—")} · ${esc(d.mac||"—")}</small></div></td>
-      <td><span class="badge gray">${esc(d.group||"default")}</span>${d.unknown?' <span class="badge throttle">IP ثابت</span>':""}</td>
-      <td style="min-width:150px">
-        <div class="bar"><i class="${cls}" style="width:${pct}%"></i></div>
-        <div class="num" style="margin-top:3px">${fmtBytes(d.down)} ↓ / ${fmtBytes(d.up)} ↑ · ${pct}%</div>
-      </td>
-      <td>${stage}</td>
-      <td><button class="switch ${d.blocked?"on":""}" data-block="${esc(d.id)}" data-val="${d.blocked?0:1}">${d.blocked?"إرجاع":"قطع"}</button></td>
-    </tr>`;
-  }).join("");
-  wrap.innerHTML = `<table><thead><tr><th>الجهاز</th><th>المجموعة</th><th>الاستهلاك اليومي</th><th>الحالة</th><th>تحكم</th></tr></thead><tbody>${rows}</tbody></table>`;
-  wrap.querySelectorAll("[data-block]").forEach(b=>b.onclick=async()=>{
-    b.disabled=true;
-    try{ const r=await api("/api/devices/"+encodeURIComponent(b.dataset.block)+"/block",{method:"POST",body:JSON.stringify({blocked:b.dataset.val==="1"})});
-      toast("تم التطبيق في "+r.applied_ms+"ms"); refresh(); }
-    catch(e){ toast(e.message) } finally{ b.disabled=false }
+      <td><b>${esc(d.name||d.id)}</b><div class="tag mono">${esc(d.id)}</div></td>
+      <td><div class="mono">${esc(d.ip||"—")}</div><div class="tag mono">${esc(d.mac||"")}</div></td>
+      <td>${esc(d.group||"—")}${d.unknown?' <span class="pill">غير معروف</span>':""}</td>
+      <td><span dir="ltr">${fmtBytes(d.down)} ↓</span><br><span class="tag" dir="ltr">${fmtBytes(d.up)} ↑</span></td>
+      <td><div class="row"><div class="bar"><i style="width:${pct}%"></i></div><span class="small">${pct}%</span></div><span class="pill ${cls}">${esc(stage)}</span></td>
+      <td><span class="pill ${d.blocked?"bad":"ok"}">${d.blocked?"محظور":"مسموح"}</span><div class="tag">${esc(d.action||"")}</div></td>
+      <td><div class="row"><button class="btn ghost small" onclick="editDevice('${esc(d.id)}')">تعديل</button><button class="btn ${d.blocked?"ok":"danger"} small" onclick="toggleDevice('${esc(d.id)}',${!d.blocked})">${d.blocked?"استعادة":"حجب"}</button></div></td>
+    </tr>`}).join("")}
+  </tbody></table></div>`;
+}
+
+function viewDevices(){
+  return `<div class="card"><h2>جرد الأجهزة <span class="tag">${state.devices.length}</span></h2>
+    <div class="row" style="margin-bottom:12px"><input id="dev_search" placeholder="بحث بالاسم أو MAC أو IP أو المجموعة" value="${esc(state.deviceFilter)}" oninput="state.deviceFilter=this.value;render()" style="flex:1"></div>
+    ${deviceTable(state.devices)}</div>`;
+}
+
+function selectField(label,id,value,options){
+  return `<div><label>${label}</label><select id="${id}">${options.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}" ${String(value||"")===String(v)?"selected":""}>${esc(t)}</option>`}).join("")}</select></div>`;
+}
+function openModal(title,body,onSave){
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalBody").innerHTML=body;
+  document.getElementById("modalSave").onclick=onSave;
+  document.getElementById("modal").hidden=false;
+}
+function closeModal(){document.getElementById("modal").hidden=true;}
+function csvList(v){return String(v||"").split(",").map(x=>x.trim()).filter(Boolean);}
+function csvNums(v){return csvList(v).map(Number).filter(n=>Number.isFinite(n));}
+
+function editDevice(id){
+  const d=(state.devices||[]).find(x=>x.id===id);
+  if(!d)return toast("الجهاز غير موجود",true);
+  const groups=(state.policy?.groups||[]).map(g=>g.id);
+  const opts=[["","— بدون —"]].concat(groups.map(g=>[g,g]));
+  openModal("تعديل جهاز",`<div class="formgrid">
+    ${field("الاسم","e_name",d.name||"")}
+    ${field("MAC","e_mac",d.mac||"", "text", "disabled")}
+    ${field("IP","e_ip",d.ip||"")}
+    ${selectField("المجموعة","e_group",d.group||"",opts)}
+    ${field("المستخدم","e_user",d.user||"")}
+    <div>${checkbox("IP ثابت (DHCP reservation)","e_static",!!d.static)}</div>
+  </div><p class="hint">الحفظ يضيف الجهاز إلى جرد الأجهزة داخل السياسة. على السحابة يُرسل الأمر إلى العقدة المحلية وينتظر دورة المزامنة.</p>`,
+  async()=>{
+    try{
+      const r=await api(`/api/devices/${encodeURIComponent(id)}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+        name:val("e_name"),group:val("e_group"),user:val("e_user"),ip:val("e_ip"),static:chk("e_static")
+      })});
+      closeModal();toast(r&&r.queued?"أُرسل الأمر إلى العقدة":"حُفظ الجهاز");await loadAll();
+    }catch(e){toast(e.message,true)}
   });
 }
 
-function renderLists(lists){
-  const mk = (arr,kind)=> (arr&&arr.length? arr.map(d=>`<span class="chip">${esc(d)}<button data-rm="${kind}" data-d="${esc(d)}" title="حذف">×</button></span>`).join("") : '<span class="empty">فارغة</span>');
-  $("#blockList").innerHTML = mk(lists.blocked,"block");
-  $("#allowList").innerHTML = mk(lists.allowed,"allow");
-  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{
-    try{ await api("/api/blocklist",{method:"POST",body:JSON.stringify({kind:b.dataset.rm,domain:b.dataset.d,remove:true})}); refresh(); }
-    catch(e){ toast(e.message) }
+function viewGroups(){
+  const groups=state.policy?.groups||[];
+  const count=id=>(state.devices||[]).filter(d=>d.group===id).length;
+  return `<div class="card"><div class="spread"><h2>المجموعات <span class="tag">${groups.length}</span></h2><button class="btn primary" onclick="groupModal()">مجموعة جديدة</button></div>
+    ${groups.length?`<div style="overflow:auto"><table><thead><tr><th>ID</th><th>الاسم</th><th>الأجهزة</th><th>الحصة</th><th>السماح/الحجب</th><th>Default</th><th></th></tr></thead><tbody>
+    ${groups.map(g=>`<tr><td class="mono">${esc(g.id)}</td><td>${esc(g.name||"")}</td><td>${count(g.id)}</td>
+      <td class="small">${g.quota?`<span dir="ltr">${fmtBytes(g.quota.daily_down_bytes)} ↓ / ${fmtBytes(g.quota.daily_up_bytes)} ↑</span>`:"<span class=muted>inherit</span>"}</td>
+      <td class="small">${(g.allow_domains||[]).length} / ${(g.block_domains||[]).length}</td>
+      <td><span class="pill">${esc(g.default_action||"inherit")}</span></td>
+      <td><div class="row"><button class="btn ghost small" onclick="groupModal('${esc(g.id)}')">تعديل</button><button class="btn danger small" onclick="deleteGroup('${esc(g.id)}')">حذف</button></div></td></tr>`).join("")}
+    </tbody></table></div>`:`<div class="empty">لا توجد مجموعات. أضف مجموعة ثم وزّع الأجهزة عليها.</div>`}
+  </div>`;
+}
+function groupModal(id){
+  const g=(state.policy?.groups||[]).find(x=>x.id===id)||{id:"",name:"",default_action:"",quota:{},allow_domains:[],block_domains:[]};
+  const q=g.quota||{};
+  openModal(id?"تعديل مجموعة":"مجموعة جديدة",`<div class="formgrid">
+    ${field("ID","g_id",g.id||"", "text", id?"disabled":"")}
+    ${field("الاسم","g_name",g.name||"")}
+    ${selectField("Default action","g_default",g.default_action||"",[["","inherit"],["allow","allow"],["block","block"]])}
+    ${field("Daily down bytes","g_down",q.daily_down_bytes||0,"number")}
+    ${field("Daily up bytes","g_up",q.daily_up_bytes||0,"number")}
+    ${field("Throttle at %","g_thr",q.throttle_at_pct||0,"number")}
+    ${field("Block at %","g_blk",q.block_at_pct||0,"number")}
+    ${field("Throttle kbps","g_kbps",q.throttle_rate_kbps||0,"number")}
+    <div class="full"><label>Allow domains (comma)</label><input id="g_allow" value="${esc((g.allow_domains||[]).join(", "))}"></div>
+    <div class="full"><label>Block domains (comma)</label><input id="g_block" value="${esc((g.block_domains||[]).join(", "))}"></div>
+  </div><p class="hint">0 في حقول الحصة يعني inherit من الإعداد العام. المجموعة تُطبَّق على الأجهزة التي تحمل group = ID.</p>`,
+  async()=>{
+    const gid=val("g_id");if(!gid)return toast("ID مطلوب",true);
+    try{
+      const p=JSON.parse(JSON.stringify(state.policy));p.groups=p.groups||[];
+      const obj={id:gid,name:val("g_name"),default_action:val("g_default"),allow_domains:csvList(val("g_allow")),block_domains:csvList(val("g_block"))};
+      const quota={daily_down_bytes:num("g_down"),daily_up_bytes:num("g_up"),throttle_at_pct:num("g_thr"),block_at_pct:num("g_blk"),throttle_rate_kbps:num("g_kbps")};
+      if(Object.values(quota).some(x=>x>0))obj.quota=quota;
+      const i=p.groups.findIndex(x=>x.id===id||x.id===gid);
+      if(i>=0)p.groups[i]=Object.assign({},p.groups[i],obj);else p.groups.push(obj);
+      await api("/api/policy",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});
+      closeModal();toast("حُفظت المجموعة");await loadAll();
+    }catch(e){toast(e.message,true)}
   });
 }
-
-function renderEvents(evs){
-  if(!evs.length){ $("#events").innerHTML='<div class="panel-b empty">لا توجد أحداث.</div>'; return; }
-  $("#events").innerHTML = evs.map(e=>{
-    const t = new Date(e.ts).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
-    return `<div class="ev"><time>${t}</time><span class="kind">${esc(e.kind)}</span><span class="detail">${esc(e.device||"")} ${esc(e.detail)}</span></div>`;
-  }).join("");
+async function deleteGroup(id){
+  if(!confirm(`حذف المجموعة ${id}؟ الأجهزة ستبقى بدون مجموعة.`))return;
+  try{const p=JSON.parse(JSON.stringify(state.policy));p.groups=(p.groups||[]).filter(g=>g.id!==id);await api("/api/policy",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});toast("حُذفت");await loadAll();}catch(e){toast(e.message,true)}
 }
 
-$("#killBtn").onclick = async ()=>{
-  const btn=$("#killBtn"); btn.disabled=true;
+function ruleSummary(r){
+  const m=r.match||{};const bits=[];
+  if(m.groups?.length)bits.push("groups: "+m.groups.join(","));
+  if(m.devices?.length)bits.push("devices: "+m.devices.join(","));
+  if(m.domains?.length)bits.push("domains: "+m.domains.join(","));
+  if(m.categories?.length)bits.push("cats: "+m.categories.join(","));
+  if(m.ports?.length)bits.push("ports: "+m.ports.join(","));
+  return bits.join(" · ")||"الكل";
+}
+function viewRules(){
+  const rules=state.policy?.rules||[];
+  return `<div class="card"><div class="spread"><h2>القواعد والجداول <span class="tag">${rules.length}</span></h2><button class="btn primary" onclick="ruleModal()">قاعدة جديدة</button></div>
+    <p class="hint">الأولوية الأقل تُقيَّم أولاً. القاعدة النشطة حسب الجدول الزمني فقط. allow مع bypass_quota يتجاوز الحصة.</p>
+    ${rules.length?`<div style="overflow:auto"><table><thead><tr><th>ID</th><th>Priority</th><th>Action</th><th>Match</th><th>Schedule</th><th>الحالة</th><th></th></tr></thead><tbody>
+    ${rules.map(r=>`<tr><td class="mono">${esc(r.id)}</td><td>${r.priority??0}</td><td><span class="pill ${r.action==="block"?"bad":r.action==="throttle"?"warn":"ok"}">${esc(r.action)}</span></td>
+      <td class="small">${esc(ruleSummary(r))}</td><td class="small mono">${r.schedule?`${(r.schedule.days||[]).join(",")||"كل يوم"} ${esc(r.schedule.from||"")}-${esc(r.schedule.to||"")}`:"دائم"}</td>
+      <td>${r.enabled===false?'<span class="pill">معطلة</span>':'<span class="pill ok">نشطة</span>'}${r.bypass_quota?' <span class="pill warn">bypass</span>':""}</td>
+      <td><div class="row"><button class="btn ghost small" onclick="ruleModal('${esc(r.id)}')">تعديل</button><button class="btn danger small" onclick="deleteRule('${esc(r.id)}')">حذف</button></div></td></tr>`).join("")}
+    </tbody></table></div>`:`<div class="empty">لا توجد قواعد. أضف قاعدة حجب/سماح/تبطئة أو اترك default action.</div>`}
+  </div>`;
+}
+function ruleModal(id){
+  const r=(state.policy?.rules||[]).find(x=>x.id===id)||{id:"",priority:200,action:"block",match:{},enabled:true};
+  const m=r.match||{},s=r.schedule||{};
+  openModal(id?"تعديل قاعدة":"قاعدة جديدة",`<div class="formgrid">
+    ${field("ID","r_id",r.id||"", "text", id?"disabled":"")}
+    ${field("Priority","r_priority",r.priority??200,"number")}
+    ${selectField("Action","r_action",r.action||"block",[["allow","allow"],["block","block"],["throttle","throttle"],["verify","verify"]])}
+    ${field("Groups (comma)","r_groups",(m.groups||[]).join(", "))}
+    ${field("Devices (comma)","r_devices",(m.devices||[]).join(", "))}
+    ${field("Domains (comma)","r_domains",(m.domains||[]).join(", "))}
+    ${field("Categories (comma)","r_cats",(m.categories||[]).join(", "))}
+    ${field("Ports (comma)","r_ports",(m.ports||[]).join(", "))}
+    ${field("Days (0=Sun..6)","r_days",(s.days||[]).join(", "))}
+    ${field("From HH:MM","r_from",s.from||"")}
+    ${field("To HH:MM","r_to",s.to||"")}
+    <div>${checkbox("نشطة","r_enabled",r.enabled!==false)}</div>
+    <div>${checkbox("Bypass quota (allow)","r_bypass",!!r.bypass_quota)}</div>
+  </div><p class="hint">اترك الحقول الفارغة لتعني "الكل". الجدول يدعم نافذة ليلية مثل 22:00-06:00.</p>`,
+  async()=>{
+    const rid=val("r_id");if(!rid)return toast("ID مطلوب",true);
+    try{
+      const p=JSON.parse(JSON.stringify(state.policy));p.rules=p.rules||[];
+      const match={};const groups=csvList(val("r_groups")),devices=csvList(val("r_devices")),domains=csvList(val("r_domains")),cats=csvList(val("r_cats")),ports=csvNums(val("r_ports"));
+      if(groups.length)match.groups=groups;if(devices.length)match.devices=devices;if(domains.length)match.domains=domains;if(cats.length)match.categories=cats;if(ports.length)match.ports=ports;
+      const obj={id:rid,priority:num("r_priority"),action:val("r_action"),match,enabled:chk("r_enabled")};
+      if(chk("r_bypass"))obj.bypass_quota=true;
+      const days=csvNums(val("r_days")),from=val("r_from"),to=val("r_to");
+      if(days.length||from||to)obj.schedule={days,from,to};
+      const i=p.rules.findIndex(x=>x.id===id||x.id===rid);
+      if(i>=0)p.rules[i]=Object.assign({},p.rules[i],obj);else p.rules.push(obj);
+      await api("/api/policy",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});
+      closeModal();toast("حُفظت القاعدة");await loadAll();
+    }catch(e){toast(e.message,true)}
+  });
+}
+async function deleteRule(id){
+  if(!confirm(`حذف القاعدة ${id}؟`))return;
+  try{const p=JSON.parse(JSON.stringify(state.policy));p.rules=(p.rules||[]).filter(r=>r.id!==id);await api("/api/policy",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});toast("حُذفت");await loadAll();}catch(e){toast(e.message,true)}
+}
+
+function viewReports(){
+  const raw=state.reports||{};const r={rows:[],total_down:0,total_up:0,days:0,from:"",to:"",...raw,rows:raw.rows||[]};
+  return `<div class="card"><div class="spread"><h2>تقارير الاستهلاك <span class="tag">${esc(r.from||"")} → ${esc(r.to||"")}</span></h2>
+    <div class="row"><select id="rep_days" onchange="loadReports(this.value)" style="width:120px">${[7,14,30,90].map(d=>`<option value="${d}" ${Number(r.days)===d?"selected":""}>${d} يوم</option>`).join("")}</select>
+    <button class="btn" onclick="downloadReports()">CSV</button></div></div>
+    <div class="grid" style="margin-top:10px">${statCard("إجمالي التنزيل",bstr(r.total_down),"بايت محفوظة")}${statCard("إجمالي الرفع",bstr(r.total_up),"بايت محفوظة")}${statCard("الصفوف",r.rows.length,"device/day")}</div>
+    ${r.rows.length?`<div style="overflow:auto"><table><thead><tr><th>اليوم</th><th>الجهاز</th><th>المجموعة</th><th>تنزيل</th><th>رفع</th><th>الإجمالي</th></tr></thead><tbody>
+      ${r.rows.map(x=>`<tr><td class="mono">${esc(x.day)}</td><td>${esc(x.name||x.device)}<div class="tag mono">${esc(x.device)}</div></td><td>${esc(x.group||"—")}</td><td dir="ltr">${fmtBytes(x.down)}</td><td dir="ltr">${fmtBytes(x.up)}</td><td dir="ltr">${fmtBytes((x.down||0)+(x.up||0))}</td></tr>`).join("")}
+    </tbody></table></div>`:`<div class="empty">لا توجد عدادات محفوظة بعد. العدادات تُحفظ كل 30 ثانية.</div>`}
+  </div>`;
+}
+async function loadReports(days){
+  try{state.reports=await api("/api/reports?days="+encodeURIComponent(days));render();}catch(e){toast(e.message,true)}
+}
+async function downloadReports(){
   try{
-    const r = await api("/api/network/block",{method:"POST",body:JSON.stringify({blocked:!state.blocked})});
-    $("#killMeta").textContent = "آخر تطبيق: " + r.applied_ms + "ms";
-    toast(state.blocked?"تم إرجاع الشبكة":"تم قطع الشبكة");
-    await refresh();
-  }catch(e){ toast(e.message) } finally{ btn.disabled=false }
-};
+    const days=(state.reports&&state.reports.days)||7;
+    const r=await fetch(API+"/api/reports?days="+days+"&format=csv",{headers:{Authorization:"Bearer "+token}});
+    if(!r.ok)throw new Error(await r.text());
+    const blob=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="names-usage.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  }catch(e){toast(e.message,true)}
+}
 
-document.querySelectorAll("[data-add]").forEach(b=>b.onclick=async()=>{
-  const kind=b.dataset.add;
-  const inp = kind==="block"?$("#blockInput"):$("#allowInput");
-  const domain = inp.value.trim(); if(!domain) return;
-  try{ await api("/api/blocklist",{method:"POST",body:JSON.stringify({kind,domain})}); inp.value=""; toast("تم الحفظ"); refresh(); }
-  catch(e){ toast(e.message) }
-});
-[$("#blockInput"),$("#allowInput")].forEach(inp=>inp.addEventListener("keydown",e=>{
-  if(e.key==="Enter"){ (inp.id==="blockInput"?document.querySelector('[data-add="block"]'):document.querySelector('[data-add="allow"]')).click(); }
-}));
+function field(label,id,value,type="text",extra=""){return `<div><label>${label}</label><input id="${id}" type="${type}" value="${esc(value??"")}" ${extra}></div>`;}
+function checkbox(label,id,checked){return `<label class="check"><input id="${id}" type="checkbox" ${checked?"checked":""}> ${label}</label>`;}
 
-$("#tokenSave").onclick = ()=>{
-  token = $("#tokenInput").value.trim();
-  localStorage.setItem(tokenKey, token);
-  $("#tokenModal").classList.remove("show");
-  refresh();
-};
-$("#tokenInput").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#tokenSave").click(); });
+function viewPolicy(){
+  const p=state.policy||{};
+  const s=p.settings||{},q=s.quota||{},d=s.dhcp||{},dp=s.datapath||{},dns=s.dns||{},z=s.zte||{},t=p.tenant||{};
+  return `<div class="two">
+  <div class="card">
+    <h2>إعدادات السياسة <span class="tag">${esc(p.version||"")}</span></h2>
+    <div class="formgrid">
+      ${field("Tenant ID","p_tenant_id",t.id)}
+      ${field("اسم المؤسسة","p_tenant_name",t.name)}
+      <div><label>النوع</label><select id="p_tenant_kind">${["school","company","hospital","isp"].map(x=>`<option ${t.kind===x?"selected":""}>${x}</option>`).join("")}</select></div>
+      ${field("Timezone","p_timezone",s.timezone||"Africa/Cairo")}
+      ${field("Reset at","p_reset",s.reset_at||"00:00")}
+      <div><label>Default action</label><select id="p_default">${["allow","block"].map(x=>`<option ${s.default_action===x?"selected":""}>${x}</option>`).join("")}</select></div>
+      <div><label>Fail mode</label><select id="p_fail">${["open","closed"].map(x=>`<option ${s.fail_mode===x?"selected":""}>${x}</option>`).join("")}</select></div>
+      ${field("Retention days","p_retention",s.retention_days||30,"number")}
+    </div>
+    <h2 style="margin-top:20px">الحصة اليومية</h2>
+    <div class="formgrid">
+      ${field("Download bytes/day","p_down",q.daily_down_bytes||0,"number")}
+      ${field("Upload bytes/day","p_up",q.daily_up_bytes||0,"number")}
+      ${field("Throttle at %","p_thr",q.throttle_at_pct||80,"number")}
+      ${field("Block at %","p_blk",q.block_at_pct||100,"number")}
+      ${field("Throttle kbps","p_kbps",q.throttle_rate_kbps||512,"number")}
+    </div>
+    <h2 style="margin-top:20px">DHCP</h2>
+    <div class="formgrid">
+      ${checkbox("تشغيل DHCP","p_dhcp_on",d.enabled)}
+      ${field("Interface","p_dhcp_if",d.interface||"eth0")}
+      ${field("Range start","p_range1",d.range_start||"192.168.50.100")}
+      ${field("Range end","p_range2",d.range_end||"192.168.50.200")}
+      ${field("Subnet mask","p_mask",d.subnet_mask||"255.255.255.0")}
+      ${field("Gateway","p_gw",d.gateway||"192.168.50.1")}
+      ${field("DNS server","p_dns",d.dns_server||"192.168.50.1")}
+      ${field("Lease hours","p_lease",d.lease_hours||12,"number")}
+    </div>
+    <h2 style="margin-top:20px">Data plane / DNS</h2>
+    <div class="formgrid">
+      <div><label>Mode</label><select id="p_mode">${["auto","nftables","sim","windivert"].map(x=>`<option ${dp.mode===x?"selected":""}>${x}</option>`).join("")}</select></div>
+      ${field("LAN interface","p_lan",dp.lan_interface||"eth0")}
+      ${field("WAN interface","p_wan",dp.wan_interface||"eth0")}
+      ${field("DNS upstreams (comma)","p_upstreams",(dns.upstreams||[]).join(", "))}
+      <div><label>Block response</label><select id="p_blockresp">${["nxdomain","zero","refuse"].map(x=>`<option ${dns.block_response===x?"selected":""}>${x}</option>`).join("")}</select></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      ${checkbox("Strip ECH","p_ech",dns.strip_ech)}
+      ${checkbox("Block QUIC (UDP/443)","p_quic",dp.block_quic)}
+      ${checkbox("Block DoT (853)","p_dot",dp.block_dot)}
+      ${checkbox("Force DNS","p_forcedns",dp.force_dns)}
+    </div>
+    <div class="row" style="margin-top:18px">
+      <button class="btn primary" onclick="savePolicyForm()">حفظ وتطبيق</button>
+      <button class="btn" onclick="validatePolicyForm()">تحقق فقط</button>
+      <button class="btn ghost" onclick="loadAll()">إلغاء</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>المجموعات والأجهزة والقواعد</h2>
+    <p class="hint">تحرير مباشر بصيغة JSON. هذه هي Policy-as-Data التي تُطبَّق محلياً.</p>
+    <label>Groups</label><textarea id="p_groups">${esc(JSON.stringify(p.groups||[],null,2))}</textarea>
+    <label style="margin-top:10px">Devices</label><textarea id="p_devices">${esc(JSON.stringify(p.devices||[],null,2))}</textarea>
+    <label style="margin-top:10px">Rules</label><textarea id="p_rules">${esc(JSON.stringify(p.rules||[],null,2))}</textarea>
+    <label style="margin-top:10px">Lists (optional)</label><textarea id="p_lists">${esc(JSON.stringify(p.lists||{},null,2))}</textarea>
+    <details style="margin-top:12px"><summary class="muted small">عرض JSON الكامل</summary><pre class="mono" style="max-height:260px">${esc(JSON.stringify(p,null,2).replace(/("password"\s*:\s*")[^"]*"/g,'$1***"'))}</pre></details>
+  </div></div>`;
+}
 
-refresh();
-setInterval(refresh, 3000);
+function fillPolicyForm(){/* values are rendered directly; nothing to do */}
+
+function readPolicyForm(){
+  const p=JSON.parse(JSON.stringify(state.policy||{}));
+  p.tenant=p.tenant||{};p.settings=p.settings||{};p.settings.quota=p.settings.quota||{};
+  p.settings.dhcp=p.settings.dhcp||{};p.settings.datapath=p.settings.datapath||{};p.settings.dns=p.settings.dns||{};
+  p.tenant.id=val("p_tenant_id");p.tenant.name=val("p_tenant_name");p.tenant.kind=val("p_tenant_kind");
+  const s=p.settings;
+  s.timezone=val("p_timezone");s.reset_at=val("p_reset");s.default_action=val("p_default");s.fail_mode=val("p_fail");s.retention_days=num("p_retention");
+  Object.assign(s.quota,{daily_down_bytes:num("p_down"),daily_up_bytes:num("p_up"),throttle_at_pct:num("p_thr"),block_at_pct:num("p_blk"),throttle_rate_kbps:num("p_kbps")});
+  Object.assign(s.dhcp,{enabled:chk("p_dhcp_on"),interface:val("p_dhcp_if"),range_start:val("p_range1"),range_end:val("p_range2"),subnet_mask:val("p_mask"),gateway:val("p_gw"),dns_server:val("p_dns"),lease_hours:num("p_lease")});
+  Object.assign(s.datapath,{mode:val("p_mode"),lan_interface:val("p_lan"),wan_interface:val("p_wan"),block_quic:chk("p_quic"),block_dot:chk("p_dot"),force_dns:chk("p_forcedns")});
+  Object.assign(s.dns,{upstreams:val("p_upstreams").split(",").map(x=>x.trim()).filter(Boolean),block_response:val("p_blockresp"),strip_ech:chk("p_ech")});
+  p.groups=JSON.parse(val("p_groups")||"[]");p.devices=JSON.parse(val("p_devices")||"[]");p.rules=JSON.parse(val("p_rules")||"[]");
+  const lists=val("p_lists").trim();if(lists&&lists!=="{}")p.lists=JSON.parse(lists);
+  return p;
+}
+function val(id){return document.getElementById(id).value.trim()}
+function num(id){return Number(document.getElementById(id).value||0)}
+function chk(id){return document.getElementById(id).checked}
+
+async function validatePolicyForm(){
+  try{const p=readPolicyForm();await api("/api/policy/validate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});toast("السياسة صحيحة");}
+  catch(e){toast("خطأ: "+e.message,true);}
+}
+async function savePolicyForm(){
+  try{const p=readPolicyForm();await api("/api/policy/validate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});await api("/api/policy",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});toast("تم الحفظ والتطبيق");await loadAll();}
+  catch(e){toast("خطأ: "+e.message,true);}
+}
+
+function viewBlocklist(){
+  return `<div class="two">
+    <div class="card"><h2>القائمة السوداء <span class="tag">${state.block.length}</span></h2>
+      <div class="row" style="margin-bottom:10px"><input id="bl_domain" placeholder="example.com" style="flex:1"><select id="bl_kind" style="width:120px"><option value="block">حجب</option><option value="allow">سماح</option></select><button class="btn primary" onclick="addDomain()">إضافة</button></div>
+      <div style="max-height:420px;overflow:auto">${state.block.length?state.block.map(d=>`<div class="spread" style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="mono">${esc(d)}</span><button class="btn ghost small" onclick="removeDomain('block','${esc(d)}')">حذف</button></div>`).join(""):`<div class="empty">فارغة</div>`}</div>
+    </div>
+    <div class="card"><h2>قائمة السماح <span class="tag">${state.allow.length}</span></h2>
+      <p class="hint">السماح يتغلب على الحجب عند تعارض القواعد، حسب ترتيب التقييم.</p>
+      <div style="max-height:420px;overflow:auto">${state.allow.length?state.allow.map(d=>`<div class="spread" style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="mono">${esc(d)}</span><button class="btn ghost small" onclick="removeDomain('allow','${esc(d)}')">حذف</button></div>`).join(""):`<div class="empty">فارغة</div>`}</div>
+    </div></div>`;
+}
+async function addDomain(){const domain=val("bl_domain"),kind=val("bl_kind");if(!domain)return;try{await api("/api/blocklist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind,domain})});toast("أُضيفت");await loadAll();}catch(e){toast(e.message,true)}}
+async function removeDomain(kind,domain){try{await api("/api/blocklist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind,domain,remove:true})});await loadAll();}catch(e){toast(e.message,true)}}
+
+function viewAI(){
+  return `<div class="two">
+    <div class="card"><h2>سياسة بلغة طبيعية</h2>
+      <p class="hint">اكتب المطلوب بالعربي. الـ AI يقترح قواعد فقط، ولا يطبّقها. راجعها ثم اضغط "أضف القواعد".</p>
+      <textarea id="ai_text" placeholder="مثال: امنع يوتيوب وتيك توك لطلاب المرحلة الإعدادية من 8 صباحاً إلى 2 ظهراً"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn primary" onclick="aiTranslate()">اقترح قواعد</button><span class="tag">Providers: ${state.providers.length?state.providers.map(esc).join(", "):"غير مهيأ"}</span></div>
+      <div id="ai_out" style="margin-top:14px"></div>
+    </div>
+    <div class="card"><h2>تصنيف دومين</h2>
+      <div class="row"><input id="ai_domain" placeholder="example.com" style="flex:1"><button class="btn" onclick="aiClassify()">صنّف</button></div>
+      <div id="ai_class" style="margin-top:14px"></div>
+      <h2 style="margin-top:22px">المراجعة البشرية</h2>
+      <p class="hint">أي قاعدة مقترحة تظهر هنا أولاً. لا تُكتب في السياسة إلا بعد ضغطك على "أضف القواعد".</p>
+    </div></div>`;
+}
+let aiRules=[];
+async function aiTranslate(){
+  const instruction=val("ai_text");if(!instruction)return toast("اكتب التعليمات",true);
+  document.getElementById("ai_out").innerHTML=`<div class="muted">جارٍ التفكير…</div>`;
+  try{const r=await api("/api/ai/policy",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({instruction})});aiRules=r.rules||[];
+    document.getElementById("ai_out").innerHTML=`<p>${esc(r.explanation||"")}</p><pre class="mono">${esc(JSON.stringify(r.rules,null,2))}</pre><button class="btn primary" onclick="aiApply()" ${aiRules.length?"":"disabled"}>أضف القواعد (${aiRules.length})</button>`;
+  }catch(e){document.getElementById("ai_out").innerHTML=`<div class="pill bad">${esc(e.message)}</div>`;}
+}
+async function aiApply(){
+  try{const p=JSON.parse(JSON.stringify(state.policy));p.rules=(p.rules||[]).concat(aiRules);await api("/api/policy",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});toast("أُضيفت القواعد بعد المراجعة");aiRules=[];await loadAll();}
+  catch(e){toast(e.message,true)}
+}
+async function aiClassify(){
+  const domain=val("ai_domain");if(!domain)return;
+  document.getElementById("ai_class").innerHTML=`<div class="muted">جارٍ التصنيف…</div>`;
+  try{const r=await api("/api/ai/classify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({domain})});document.getElementById("ai_class").innerHTML=`<div class="card"><b>${esc(r.category)}</b> <span class="pill">${(Number(r.confidence||0)*100).toFixed(0)}%</span><p class="muted small">${esc(r.reason||"")}</p></div>`;}
+  catch(e){document.getElementById("ai_class").innerHTML=`<div class="pill bad">${esc(e.message)}</div>`;}
+}
+
+function viewZTE(){
+  const z=(state.policy&&state.policy.settings&&state.policy.settings.zte)||{};
+  return `<div class="two">
+  <div class="card"><h2>ZTE adapter (Mode B)</h2>
+    <p class="hint">ZTE لا يوفّر API قياسي. اضبط Base URL ومسارات DHCP من واجهة راوترك. اختبر الاتصال قبل الاعتماد. كلمة المرور تُخزَّن محلياً؛ الأفضل ضبط ZTE_PASSWORD في بيئة الخدمة.</p>
+    <div class="formgrid">
+      ${checkbox("تشغيل المحول","z_on",z.enabled)}
+      ${field("Base URL","z_url",z.base_url||"http://192.168.1.1")}
+      ${field("Username","z_user",z.username||"admin")}
+      ${field("Password","z_pass","","password")}
+      ${field("DHCP ON path","z_on_path",z.dhcp_on_path||"")}
+      ${field("DHCP OFF path","z_off_path",z.dhcp_off_path||"")}
+      ${field("Login path (اختياري)","z_login",z.login_path||"")}
+      ${field("CSRF field (اختياري)","z_csrf",z.csrf_field||"")}
+      ${field("Username field","z_ufield",z.username_field||"Username")}
+      ${field("Password field","z_pfield",z.password_field||"Password")}
+    </div>
+    <div class="row" style="margin-top:10px">${checkbox("إعادة تشغيل DHCP تلقائياً عند الطوارئ","z_auto",z.auto_restore_dhcp)}</div>
+    <div class="row" style="margin-top:18px">
+      <button class="btn primary" onclick="saveZTE()">حفظ</button>
+      <button class="btn" onclick="testZTE()">اختبار الاتصال</button>
+      <button class="btn ok" onclick="zteDhcp(true)">تشغيل DHCP</button>
+      <button class="btn danger" onclick="zteDhcp(false)">إيقاف DHCP</button>
+    </div>
+    <div id="zte_out" style="margin-top:14px"></div>
+  </div>
+  <div class="card"><h2>حالة المحول</h2><pre class="mono">${esc(JSON.stringify(state.zte||{},null,2))}</pre>
+  <p class="hint">لو الراوتر لا يسمح بهذه المسارات، استخدم الوضع A (NAMES هو DHCP) أو اتبع خطوات الطوارئ في docs/04-deployment-zte.md.</p></div>
+  </div>`;
+}
+function fillZTEForm(){}
+function readZTE(){
+  const p=JSON.parse(JSON.stringify(state.policy));p.settings=p.settings||{};p.settings.zte=p.settings.zte||{};
+  Object.assign(p.settings.zte,{enabled:chk("z_on"),base_url:val("z_url"),username:val("z_user"),dhcp_on_path:val("z_on_path"),dhcp_off_path:val("z_off_path"),login_path:val("z_login"),csrf_field:val("z_csrf"),username_field:val("z_ufield"),password_field:val("z_pfield"),auto_restore_dhcp:chk("z_auto")});
+  const pass=val("z_pass");if(pass)p.settings.zte.password=pass;
+  return p;
+}
+async function saveZTE(){try{const p=readZTE();await api("/api/policy",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});toast("حُفظ إعداد ZTE");await loadAll();}catch(e){toast(e.message,true)}}
+async function testZTE(){try{const r=await api("/api/zte/test",{method:"POST"});document.getElementById("zte_out").innerHTML=`<pre class="mono">${esc(JSON.stringify(r,null,2))}</pre>`;toast(r.reachable?"الراوتر يستجيب":"لا يستجيب",!r.reachable);}catch(e){document.getElementById("zte_out").innerHTML=`<div class="pill bad">${esc(e.message)}</div>`;}}
+async function zteDhcp(on){try{await api("/api/zte/dhcp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({enabled:on})});toast(on?"تم إرسال تشغيل DHCP":"تم إرسال إيقاف DHCP");}catch(e){toast(e.message,true)}}
+
+function viewEvents(){
+  if(!state.events.length)return `<div class="card"><div class="empty">لا توجد أحداث</div></div>`;
+  return `<div class="card"><h2>سجل الأحداث</h2><div style="overflow:auto"><table><thead><tr><th>الوقت</th><th>النوع</th><th>الجهاز</th><th>التفاصيل</th></tr></thead><tbody>
+  ${state.events.map(e=>`<tr><td class="mono">${esc(e.ts||"")}</td><td><span class="pill">${esc(e.kind||"")}</span></td><td class="mono">${esc(e.device||"")}</td><td class="small">${esc(e.detail||"")}</td></tr>`).join("")}
+  </tbody></table></div></div>`;
+}
+
+async function toggleDevice(id,blocked){try{const r=await api(`/api/devices/${encodeURIComponent(id)}/block`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({blocked})});toast((blocked?"تم الحجب":"تم الاستعادة")+(r&&r.queued?" (بانتظار البوابة)":""));await loadAll();}catch(e){toast(e.message,true)}}
+async function networkBlock(blocked){try{const r=await api("/api/network/block",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({blocked})});toast((blocked?"قُطعت الشبكة":"استُعيدت الشبكة")+(r&&r.queued?" (بانتظار البوابة)":(r&&r.applied_ms?` في ${r.applied_ms}ms`:"")));await loadAll();}catch(e){toast(e.message,true)}}
+async function emergency(){if(!confirm("سيتم إزالة قواعد الفرض وإيقاف DHCP/DNS. هل أنت متأكد؟"))return;try{const r=await api("/api/emergency",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});toast(r&&r.queued?"تم إرسال أمر الطوارئ للبوابة":`تم تفعيل الطوارئ في ${r.restored_ms||0}ms`);await loadAll();}catch(e){toast(e.message,true)}}
+
+renderNav();
+if(token)boot();else showLogin();
 </script>
-<footer style="max-width:1100px;margin:24px auto;padding:0 16px;color:#667;font-size:12px;line-height:1.7">
-  الخصوصية: يقيس NAMES <b>أحجام البيانات فقط</b> (رفع/تنزيل) لكل جهاز لتطبيق الحصة العادلة،
-  ولا يقرأ محتوى الاتصالات ولا يفك تشفيرها. مدة الاحتفاظ تحددها سياسة المؤسسة.
-</footer>
 </body>
 </html>
