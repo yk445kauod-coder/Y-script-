@@ -181,9 +181,9 @@ async function handleAPI(req, env, url) {
   if (path === "/api/node/commands/ack" && method === "POST") {
     const bad = requireNode(req, env); if (bad) return bad;
     const b = await readJSON(req);
-    const ids = new Set(b.ids || []);
+    const ids = new Set((b.ids || []).map(String));
     const list = (await env.NAMES_KV.get("commands", "json")) || [];
-    await env.NAMES_KV.put("commands", JSON.stringify(list.filter(c => !ids.has(c.id))));
+    await env.NAMES_KV.put("commands", JSON.stringify(list.filter(c => !ids.has(String(c.id)))));
     return json({ ok: true });
   }
 
@@ -210,7 +210,12 @@ async function handleAPI(req, env, url) {
   if (path.match(/^\/api\/devices\/[^/]+$/) && method === "POST") {
     const id = decodeURIComponent(path.split("/")[3]);
     const b = await readJSON(req);
-    await enqueue(env, "device_update", { id, name: b.name || "", group: b.group || "", user: b.user || "", ip: b.ip || "", static: b.static });
+    const payload = { id };
+    for (const k of ["name", "group", "user", "ip"]) {
+      if (typeof b[k] === "string") payload[k] = b[k];
+    }
+    if (typeof b.static === "boolean") payload.static = b.static;
+    await enqueue(env, "device_update", payload);
     await audit(env, "device:update", id);
     return json({ ok: true, queued: true });
   }
