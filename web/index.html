@@ -62,6 +62,8 @@ nav .ico{width:20px;text-align:center;font-size:15px;opacity:.8}
 nav button.on .ico{opacity:1}
 .sidefoot{margin-top:auto;color:#8e8779;font-size:10px;line-height:1.7;padding-top:18px;border-top:1px solid #38352e;font-family:var(--mono)}
 .sidefoot .tag{color:#b9b1a1}
+.logout{width:100%;margin-top:10px;background:transparent;border:1px solid #38352e;color:#c9c1b1;padding:8px;cursor:pointer;font-size:10px;font-family:var(--mono);text-align:center}
+.logout:hover{border-color:var(--orange);color:var(--orange)}
 main{padding:26px clamp(18px,4vw,52px) 70px;max-width:1520px;width:100%;margin:0 auto;min-width:0}
 header.top{
   display:flex;justify-content:space-between;align-items:flex-end;gap:22px;
@@ -213,6 +215,7 @@ h2 .tag{font-weight:400}
     <div class="sidefoot">
       <div id="sideVersion" class="tag"></div>
       <div class="tag" style="margin-top:6px">Privacy by design: كميات البيانات فقط، بدون فحص محتوى.</div>
+      <button class="logout" onclick="logout()">تسجيل الخروج</button>
     </div>
   </aside>
   <main>
@@ -751,7 +754,7 @@ function viewEvents(){
 }
 
 async function toggleDevice(id,blocked){try{const r=await api(`/api/devices/${encodeURIComponent(id)}/block`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({blocked})});toast((blocked?"تم الحجب":"تم الاستعادة")+(r&&r.queued?" (بانتظار البوابة)":""));await loadAll();}catch(e){toast(e.message,true)}}
-async function networkBlock(blocked){try{const r=await api("/api/network/block",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({blocked})});toast((blocked?"قُطعت الشبكة":"استُعيدت الشبكة")+(r&&r.queued?" (بانتظار البوابة)":(r&&r.applied_ms?` في ${r.applied_ms}ms`:"")));await loadAll();}catch(e){toast(e.message,true)}}
+async function networkBlock(blocked){if(blocked&&!confirm("قطع الإنترنت عن كل الشبكة؟"))return;try{const r=await api("/api/network/block",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({blocked})});toast((blocked?"قُطعت الشبكة":"استُعيدت الشبكة")+(r&&r.queued?" (بانتظار البوابة)":(r&&r.applied_ms?` في ${r.applied_ms}ms`:"")));await loadAll();}catch(e){toast(e.message,true)}}
 async function emergency(){if(!confirm("سيتم إزالة قواعد الفرض وإيقاف DHCP/DNS. هل أنت متأكد؟"))return;try{const r=await api("/api/emergency",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});toast(r&&r.queued?"تم إرسال أمر الطوارئ للبوابة":`تم تفعيل الطوارئ في ${r.restored_ms||0}ms`);await loadAll();}catch(e){toast(e.message,true)}}
 
 renderNav();
