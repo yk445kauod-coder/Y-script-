@@ -1,0 +1,12 @@
+{
+  "policy": "policy.school.json",
+  "db": "names.db",
+  "api_listen": "0.0.0.0:8080",
+  "api_token": "change-me-32-chars-minimum-0000",
+  "datapath_mode": "auto",
+  "lan_interface": "Ethernet",
+  "wan_interface": "Ethernet",
+  "dhcp_listen": ":67",
+  "dns_listen": ":53",
+  "log_level": "info"
+}

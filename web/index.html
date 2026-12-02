@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAMES — لوحة التحكم</title>
+<style>
+  :root{
+    --ink:#101a16; --muted:#5d6b63; --paper:#f4f2ea; --card:#fffdf7;
+    --line:#e2ddd0; --accent:#0e6b4f; --accent-2:#d9efe6; --danger:#a92a1e;
+    --danger-2:#f8e3df; --amber:#9a5b00; --amber-2:#fbeed2;
+    --shadow:0 1px 2px rgba(16,26,22,.06),0 8px 24px rgba(16,26,22,.05);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1100px 500px at 100% -10%, #e7f3ec 0%, transparent 60%), var(--paper);
+    color:var(--ink); font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,system-ui,sans-serif;
+    font-size:15px; line-height:1.6;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+  header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .brand{display:flex;align-items:baseline;gap:10px}
+  .brand b{font-size:26px;letter-spacing:.14em;font-weight:800}
+  .brand span{color:var(--muted);font-size:13px}
+  .pills{display:flex;gap:8px;margin-inline-start:auto;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--muted);box-shadow:var(--shadow)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-2)}
+  .dot.bad{background:var(--danger);box-shadow:0 0 0 3px var(--danger-2)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+  .stat .k{color:var(--muted);font-size:12.5px;margin-bottom:2px}
+  .stat .v{font-size:26px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .stat .v small{font-size:13px;font-weight:500;color:var(--muted);margin-inline-start:4px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
+  .panel-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .panel-h h2{margin:0;font-size:15.5px;font-weight:700}
+  .panel-h .sub{color:var(--muted);font-size:12.5px;margin-inline-start:auto}
+  .panel-b{padding:16px 18px}
+  .kill{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .kill .txt{flex:1;min-width:240px}
+  .kill h3{margin:0 0 4px;font-size:18px}
+  .kill p{margin:0;color:var(--muted);font-size:13px;max-width:560px}
+  button{font-family:inherit;cursor:pointer}
+  .big{border:0;border-radius:14px;padding:18px 28px;font-size:16.5px;font-weight:750;color:#fff;background:var(--danger);
+    box-shadow:0 10px 24px rgba(169,42,30,.25);transition:transform .06s ease, filter .15s ease}
+  .big:hover{filter:brightness(1.05)} .big:active{transform:translateY(1px)}
+  .big.on{background:var(--accent);box-shadow:0 10px 24px rgba(14,107,79,.25)}
+  .big[disabled]{opacity:.6;cursor:wait}
+  .meta{color:var(--muted);font-size:12.5px;margin-top:8px;font-variant-numeric:tabular-nums}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:right;padding:11px 18px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-size:11.5px;letter-spacing:.04em;color:var(--muted);font-weight:650;text-transform:uppercase;background:#fbf9f2}
+  tr:last-child td{border-bottom:0}
+  td.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--muted)}
+  .dev{display:flex;flex-direction:column;gap:1px}
+  .dev b{font-weight:650;font-size:14px}
+  .dev small{color:var(--muted);font-size:12px}
+  .bar{height:7px;border-radius:99px;background:#eee9dd;overflow:hidden;min-width:110px}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .bar i.warn{background:#d08a00}.bar i.hot{background:var(--danger)}
+  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:650;border:1px solid transparent}
+  .badge.ok{background:var(--accent-2);color:var(--accent)}
+  .badge.throttle{background:var(--amber-2);color:var(--amber)}
+  .badge.block{background:var(--danger-2);color:var(--danger)}
+  .badge.gray{background:#efede5;color:var(--muted)}
+  .switch{border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 12px;font-size:12.5px;font-weight:650;color:var(--ink)}
+  .switch.on{border-color:#f0c7c1;background:var(--danger-2);color:var(--danger)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .list{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;min-height:28px}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:#f2efe6;border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:12.5px}
+  .chip button{border:0;background:none;color:var(--muted);font-size:14px;line-height:1;padding:0 1px}
+  .chip button:hover{color:var(--danger)}
+  .add{display:flex;gap:8px;margin-top:12px}
+  .add input{flex:1;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-family:inherit;font-size:13.5px;background:#fff;color:var(--ink)}
+  .add input:focus{outline:2px solid var(--accent-2);border-color:var(--accent)}
+  .add button{border:0;border-radius:9px;padding:9px 14px;background:var(--ink);color:#fff;font-weight:650;font-size:13px}
+  .events{max-height:300px;overflow:auto}
+  .ev{display:flex;gap:10px;padding:9px 18px;border-bottom:1px solid var(--line);font-size:13px;align-items:baseline}
+  .ev:last-child{border-bottom:0}
+  .ev time{color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:ui-monospace,monospace}
+  .ev .kind{font-weight:650;white-space:nowrap}
+  .ev .detail{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .empty{color:var(--muted);font-size:13px;padding:8px 0}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:26px;line-height:1.9}
+  .modal{position:fixed;inset:0;background:rgba(16,26,22,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+  .modal.show{display:flex}
+  .modal .box{background:var(--card);border-radius:16px;padding:24px;max-width:400px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+  .modal h3{margin:0 0 6px;font-size:18px}
+  .modal p{margin:0 0 14px;color:var(--muted);font-size:13px}
+  .modal input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-family:inherit;font-size:14px}
+  .modal button{width:100%;margin-top:10px;border:0;border-radius:9px;padding:11px;background:var(--accent);color:#fff;font-weight:700;font-size:14px}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;
+    padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:20;max-width:90vw}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}
+    table{display:block;overflow-x:auto} th,td{padding:10px 12px}}
+  @media (max-width:520px){.grid{grid-template-columns:1fr 1fr}.brand b{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><b>NAMES</b><span>إدارة الوصول للإنترنت</span></div>
+    <div class="pills">
+      <span class="pill"><span id="healthDot" class="dot"></span><span id="healthTxt">جارٍ الاتصال</span></span>
+      <span class="pill">الوضع: <b id="mode">—</b></span>
+      <span class="pill">مدة التشغيل: <b id="uptime">—</b></span>
+    </div>
+  </header>
+
+  <section class="grid">
+    <div class="stat"><div class="k">أجهزة معروفة</div><div class="v" id="sDevices">—</div></div>
+    <div class="stat"><div class="k">مقطوعة الآن</div><div class="v" id="sBlocked">—</div></div>
+    <div class="stat"><div class="k">مبطّأة الآن</div><div class="v" id="sThrottled">—</div></div>
+    <div class="stat"><div class="k">استهلاك اليوم</div><div class="v" id="sTraffic">—</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h"><h2>زر القطع العام</h2><span class="sub" id="netState">—</span></div>
+    <div class="panel-b kill">
+      <div class="txt">
+        <h3 id="killTitle">الشبكة تعمل</h3>
+        <p>قطع الإنترنت عن كل الأجهزة المارة عبر NAMES. الأجهزة تحتفظ بعناوينها، ويتوقف التوجيه فقط. القرار يُطبَّق على طبقة البيانات فوراً.</p>
+        <div class="meta" id="killMeta"></div>
+      </div>
+      <button class="big" id="killBtn">قطع الشبكة</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h"><h2>الأجهزة</h2><span class="sub" id="devSub">—</span></div>
+    <div id="devWrap"><div class="panel-b empty">لا توجد أجهزة بعد. أول lease من DHCP هيظهر هنا.</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h"><h2>القوائم</h2><span class="sub">whitelist / blacklist على مستوى الدومين</span></div>
+    <div class="panel-b cols">
+      <div>
+        <b style="font-size:13.5px">محجوبة (blacklist)</b>
+        <div class="list" id="blockList"></div>
+        <div class="add"><input id="blockInput" placeholder="example.com" autocomplete="off"><button data-add="block">حجب</button></div>
+      </div>
+      <div>
+        <b style="font-size:13.5px">مسموحة (whitelist)</b>
+        <div class="list" id="allowList"></div>
+        <div class="add"><input id="allowInput" placeholder="school.example" autocomplete="off"><button data-add="allow">سماح</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h"><h2>الأحداث</h2><span class="sub">آخر 100 حدث</span></div>
+    <div class="events" id="events"><div class="panel-b empty">—</div></div>
+  </section>
+
+  <footer>
+    NAMES — لا يتم فك تشفير الترافيك ولا قراءة المحتوى. تُخزَّن عدّادات تجميعية فقط،<br>
+    ومدة الاحتفاظ قابلة للضبط من السياسة.
+  </footer>
+</div>
+
+<div class="modal" id="tokenModal">
+  <div class="box">
+    <h3>دخول لوحة التحكم</h3>
+    <p>أدخل admin token الموجود في <code>names.json</code>. يُحفظ في هذا المتصفح فقط.</p>
+    <input id="tokenInput" type="password" placeholder="API token" autocomplete="off">
+    <button id="tokenSave">دخول</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const tokenKey = "names_token";
+let token = localStorage.getItem(tokenKey) || "";
+let state = { blocked: false };
+
+function fmtBytes(n){
+  if(!n) return "0";
+  const u=["B","KB","MB","GB","TB"]; let i=0, x=n;
+  while(x>=1024 && i<u.length-1){x/=1024;i++}
+  return (i? x.toFixed(x>=10?1:2):x) + " " + u[i];
+}
+function fmtUptime(s){
+  s=Math.max(0,Math.floor(s||0));
+  const d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
+  if(d) return d+"ي "+h+"س";
+  if(h) return h+"س "+m+"د";
+  return m+"د";
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+
+async function api(path, opts={}){
+  const headers = Object.assign({"Content-Type":"application/json"}, opts.headers||{});
+  if(token) headers["Authorization"] = "Bearer "+token;
+  const r = await fetch(path, Object.assign({}, opts, {headers}));
+  if(r.status===401){ $("#tokenModal").classList.add("show"); throw new Error("unauthorized"); }
+  const body = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(body.error||("HTTP "+r.status));
+  return body;
+}
+
+async function refresh(){
+  try{
+    const [st, devs, lists, evs] = await Promise.all([
+      api("/api/status"), api("/api/devices"), api("/api/blocklist"), api("/api/events?limit=100")
+    ]);
+    state.blocked = st.network_blocked;
+    $("#healthDot").className = "dot" + (st.datapath_ok ? "" : " bad");
+    $("#healthTxt").textContent = st.datapath_ok ? "طبقة البيانات تعمل" : "طبقة البيانات متعطلة";
+    $("#mode").textContent = st.mode || "—";
+    $("#uptime").textContent = fmtUptime(st.uptime_seconds);
+    $("#sDevices").textContent = st.devices ?? 0;
+    $("#sBlocked").textContent = st.blocked ?? 0;
+    $("#sThrottled").textContent = st.throttled ?? 0;
+    const total = (devs||[]).reduce((a,d)=>a+d.down+d.up,0);
+    $("#sTraffic").innerHTML = fmtBytes(total).replace(" "," <small>") + (total?"</small>":"");
+    $("#netState").textContent = state.blocked ? "مقطوعة" : "تعمل";
+    $("#killTitle").textContent = state.blocked ? "الشبكة مقطوعة" : "الشبكة تعمل";
+    const kb = $("#killBtn");
+    kb.textContent = state.blocked ? "إرجاع الشبكة" : "قطع الشبكة";
+    kb.classList.toggle("on", state.blocked);
+    renderDevices(devs||[]);
+    renderLists(lists);
+    renderEvents(evs||[]);
+  }catch(e){
+    $("#healthDot").className="dot bad"; $("#healthTxt").textContent="تعذّر الاتصال بالخدمة";
+  }
+}
+
+function renderDevices(devs){
+  const wrap = $("#devWrap");
+  if(!devs.length){ wrap.innerHTML = '<div class="panel-b empty">لا توجد أجهزة بعد. أول lease من DHCP هيظهر هنا.</div>'; return; }
+  $("#devSub").textContent = devs.length + " جهاز";
+  const rows = devs.map(d=>{
+    const pct = Math.min(100, Math.max(0, d.quota_pct||0));
+    const cls = pct>=100?"hot":pct>=80?"warn":"";
+    const stage = d.stage==="block"?'<span class="badge block">مقطوع</span>':
+                  d.stage==="throttle"?'<span class="badge throttle">مبطّأ</span>':
+                  '<span class="badge ok">طبيعي</span>';
+    return `<tr>
+      <td><div class="dev"><b>${esc(d.name||d.id)}</b><small>${esc(d.ip||"—")} · ${esc(d.mac||"—")}</small></div></td>
+      <td><span class="badge gray">${esc(d.group||"default")}</span>${d.unknown?' <span class="badge throttle">IP ثابت</span>':""}</td>
+      <td style="min-width:150px">
+        <div class="bar"><i class="${cls}" style="width:${pct}%"></i></div>
+        <div class="num" style="margin-top:3px">${fmtBytes(d.down)} ↓ / ${fmtBytes(d.up)} ↑ · ${pct}%</div>
+      </td>
+      <td>${stage}</td>
+      <td><button class="switch ${d.blocked?"on":""}" data-block="${esc(d.id)}" data-val="${d.blocked?0:1}">${d.blocked?"إرجاع":"قطع"}</button></td>
+    </tr>`;
+  }).join("");
+  wrap.innerHTML = `<table><thead><tr><th>الجهاز</th><th>المجموعة</th><th>الاستهلاك اليومي</th><th>الحالة</th><th>تحكم</th></tr></thead><tbody>${rows}</tbody></table>`;
+  wrap.querySelectorAll("[data-block]").forEach(b=>b.onclick=async()=>{
+    b.disabled=true;
+    try{ const r=await api("/api/devices/"+encodeURIComponent(b.dataset.block)+"/block",{method:"POST",body:JSON.stringify({blocked:b.dataset.val==="1"})});
+      toast("تم التطبيق في "+r.applied_ms+"ms"); refresh(); }
+    catch(e){ toast(e.message) } finally{ b.disabled=false }
+  });
+}
+
+function renderLists(lists){
+  const mk = (arr,kind)=> (arr&&arr.length? arr.map(d=>`<span class="chip">${esc(d)}<button data-rm="${kind}" data-d="${esc(d)}" title="حذف">×</button></span>`).join("") : '<span class="empty">فارغة</span>');
+  $("#blockList").innerHTML = mk(lists.blocked,"block");
+  $("#allowList").innerHTML = mk(lists.allowed,"allow");
+  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{
+    try{ await api("/api/blocklist",{method:"POST",body:JSON.stringify({kind:b.dataset.rm,domain:b.dataset.d,remove:true})}); refresh(); }
+    catch(e){ toast(e.message) }
+  });
+}
+
+function renderEvents(evs){
+  if(!evs.length){ $("#events").innerHTML='<div class="panel-b empty">لا توجد أحداث.</div>'; return; }
+  $("#events").innerHTML = evs.map(e=>{
+    const t = new Date(e.ts).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+    return `<div class="ev"><time>${t}</time><span class="kind">${esc(e.kind)}</span><span class="detail">${esc(e.device||"")} ${esc(e.detail)}</span></div>`;
+  }).join("");
+}
+
+$("#killBtn").onclick = async ()=>{
+  const btn=$("#killBtn"); btn.disabled=true;
+  try{
+    const r = await api("/api/network/block",{method:"POST",body:JSON.stringify({blocked:!state.blocked})});
+    $("#killMeta").textContent = "آخر تطبيق: " + r.applied_ms + "ms";
+    toast(state.blocked?"تم إرجاع الشبكة":"تم قطع الشبكة");
+    await refresh();
+  }catch(e){ toast(e.message) } finally{ btn.disabled=false }
+};
+
+document.querySelectorAll("[data-add]").forEach(b=>b.onclick=async()=>{
+  const kind=b.dataset.add;
+  const inp = kind==="block"?$("#blockInput"):$("#allowInput");
+  const domain = inp.value.trim(); if(!domain) return;
+  try{ await api("/api/blocklist",{method:"POST",body:JSON.stringify({kind,domain})}); inp.value=""; toast("تم الحفظ"); refresh(); }
+  catch(e){ toast(e.message) }
+});
+[$("#blockInput"),$("#allowInput")].forEach(inp=>inp.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){ (inp.id==="blockInput"?document.querySelector('[data-add="block"]'):document.querySelector('[data-add="allow"]')).click(); }
+}));
+
+$("#tokenSave").onclick = ()=>{
+  token = $("#tokenInput").value.trim();
+  localStorage.setItem(tokenKey, token);
+  $("#tokenModal").classList.remove("show");
+  refresh();
+};
+$("#tokenInput").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#tokenSave").click(); });
+
+refresh();
+setInterval(refresh, 3000);
+</script>
+<footer style="max-width:1100px;margin:24px auto;padding:0 16px;color:#667;font-size:12px;line-height:1.7">
+  الخصوصية: يقيس NAMES <b>أحجام البيانات فقط</b> (رفع/تنزيل) لكل جهاز لتطبيق الحصة العادلة،
+  ولا يقرأ محتوى الاتصالات ولا يفك تشفيرها. مدة الاحتفاظ تحددها سياسة المؤسسة.
+</footer>
+</body>
+</html>

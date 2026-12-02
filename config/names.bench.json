@@ -1,0 +1,12 @@
+{
+  "policy": "policy.bench.json",
+  "db": "/tmp/names-bench.db",
+  "api_listen": "127.0.0.1:18081",
+  "api_token": "bench-token-1234567890",
+  "datapath_mode": "nftables",
+  "lan_interface": "veth-gw-c",
+  "wan_interface": "veth-gw-w",
+  "dhcp_listen": ":67",
+  "dns_listen": ":53",
+  "log_level": "debug"
+}

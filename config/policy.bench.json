@@ -1,0 +1,69 @@
+{
+  "version": "2026.12.1-bench",
+  "tenant": {
+    "id": "bench",
+    "name": "Benchmark",
+    "kind": "other"
+  },
+  "settings": {
+    "timezone": "Africa/Cairo",
+    "reset_at": "00:00",
+    "default_action": "allow",
+    "fail_mode": "open",
+    "retention_days": 7,
+    "quota": {
+      "daily_down_bytes": 100000000000,
+      "daily_up_bytes": 100000000000,
+      "throttle_at_pct": 99,
+      "block_at_pct": 100,
+      "throttle_rate_kbps": 1000000
+    },
+    "dns": {
+      "upstreams": [
+        "10.0.0.2:5353"
+      ],
+      "block_response": "nxdomain",
+      "strip_ech": true,
+      "block_dot": true
+    },
+    "datapath": {
+      "mode": "nftables",
+      "lan_interface": "veth-gw-c",
+      "wan_interface": "veth-gw-w",
+      "block_quic": false,
+      "block_dot": true,
+      "force_dns": true
+    },
+    "api": {
+      "listen": "127.0.0.1:18080",
+      "token": "lab-token-1234567890"
+    },
+    "dhcp": {
+      "enabled": true,
+      "interface": "veth-gw-c",
+      "range_start": "192.168.50.100",
+      "range_end": "192.168.50.200",
+      "subnet_mask": "255.255.255.0",
+      "gateway": "192.168.50.1",
+      "dns_server": "192.168.50.1",
+      "lease_hours": 1
+    }
+  },
+  "groups": [
+    {
+      "id": "students",
+      "name": "Lab clients",
+      "block_domains": [
+        "tiktok.com"
+      ]
+    }
+  ],
+  "devices": [],
+  "rules": [],
+  "lists": {
+    "ads": [
+      "ads.example",
+      "doubleclick.net"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+/bin/
+/namesd
+/namesctl
+/names-probe
+*.exe
+*.db
+*.db-shm
+*.db-wal
+/tmp/
+.DS_Store
+
+.openhands/

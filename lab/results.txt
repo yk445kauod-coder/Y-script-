@@ -1,0 +1,36 @@
+[lab] cleaning previous lab state
+[lab] creating namespaces and veth pairs
+[lab] starting fake WAN services
+[lab] starting namesd
+[lab] namesd is up (pid 25551)
+ip=192.168.50.100 mask=255.255.255.0 gateway=[192.168.50.1] dns=[192.168.50.1] lease=1h0m0s
+dhcp_lease             pass lease 192.168.50.100
+api_auth               pass no token -> 401
+status=200 bytes=13 elapsed=1ms
+forwarding_snat        pass status=200 bytes=13 elapsed=1ms
+rcode=NOERROR rtt=524µs answers=1
+example.com.	60	IN	A	203.0.113.10
+dns_resolve            pass example.com -> 203.0.113.10
+force_dns              pass forwarded DNS dropped
+rcode=NOERROR rtt=508.98µs answers=1
+example.com.	60	IN	HTTPS	1 . alpn="h2"
+ech_strip              pass HTTPS answer has no echconfig
+rcode=NXDOMAIN rtt=211.51µs answers=0
+blocklist_domain       pass NXDOMAIN
+kill_device            pass blocked mac:3e:50:31:6e:36:ff
+kill_device_restore    pass traffic restored
+kill_network           pass applied in 19ms
+static_ip_detect       pass event recorded for 192.168.50.77
+[lab] quota test: first 250 KB should cross 50%
+status=200 bytes=250000 elapsed=3ms
+[lab] quota pct after first transfer: 25
+[lab] quota test: second 250 KB should be throttled
+status=200 bytes=250000 elapsed=5.584s
+[lab] second transfer elapsed: 5.584s
+quota_throttle         pass elapsed 5.584s at 256kbps
+[lab] quota stage after 500 KB: throttle
+status=200 bytes=515733 elapsed=30.051s
+quota_block            pass blocked at 100% (stage=block)
+emergency_teardown     pass nft/tc/NAT removed
+[lab] RESULT: 14 passed, 0 failed
+[lab] log: /tmp/names-lab.log

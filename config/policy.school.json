@@ -1,0 +1,95 @@
+{
+  "version": "2026.12.1",
+  "tenant": {
+    "id": "school-demo",
+    "name": "مدرسة النموذج",
+    "kind": "school"
+  },
+  "settings": {
+    "timezone": "Africa/Cairo",
+    "reset_at": "00:00",
+    "default_action": "allow",
+    "fail_mode": "open",
+    "retention_days": 30,
+    "quota": {
+      "daily_down_bytes": 2147483648,
+      "daily_up_bytes": 536870912,
+      "throttle_at_pct": 80,
+      "block_at_pct": 100,
+      "throttle_rate_kbps": 512
+    },
+    "dns": {
+      "upstreams": ["1.1.1.1:53", "9.9.9.9:53"],
+      "block_response": "nxdomain",
+      "strip_ech": true,
+      "block_dot": true
+    },
+    "datapath": {
+      "mode": "auto",
+      "lan_interface": "",
+      "wan_interface": ""
+    },
+    "api": {
+      "listen": "0.0.0.0:8080",
+      "token": "change-me-32-chars-minimum-0000"
+    },
+    "dhcp": {
+      "enabled": true,
+      "interface": "",
+      "range_start": "192.168.50.100",
+      "range_end": "192.168.50.200",
+      "subnet_mask": "255.255.255.0",
+      "gateway": "192.168.50.1",
+      "dns_server": "192.168.50.1",
+      "lease_hours": 8
+    }
+  },
+  "groups": [
+    {
+      "id": "students",
+      "name": "الطلاب",
+      "quota": {
+        "daily_down_bytes": 1073741824,
+        "daily_up_bytes": 268435456
+      },
+      "block_domains": ["tiktok.com", "facebook.com"]
+    },
+    {
+      "id": "staff",
+      "name": "الموظفون",
+      "allow_domains": ["youtube.com"]
+    }
+  ],
+  "devices": [
+    {
+      "id": "staff-01",
+      "mac": "aa:bb:cc:dd:ee:02",
+      "ip": "192.168.50.110",
+      "name": "مكتب المدير",
+      "group": "staff",
+      "static": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "allow-classroom",
+      "priority": 50,
+      "action": "allow",
+      "bypass_quota": true,
+      "match": {
+        "domains": ["classroom.google.com", "madrasa.example"]
+      }
+    },
+    {
+      "id": "block-games",
+      "priority": 100,
+      "action": "block",
+      "match": {
+        "categories": ["gaming"]
+      }
+    }
+  ],
+  "lists": {
+    "gaming": ["roblox.com", "epicgames.com", "steampowered.com"]
+  }
+}

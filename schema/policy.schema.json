@@ -1,0 +1,490 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://names.local/schema/policy.schema.json",
+  "title": "NAMES Policy",
+  "description": "Policy-as-Data document signed by the institution and evaluated locally by the gateway. All byte counts are per local day.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "tenant",
+    "settings",
+    "groups",
+    "devices",
+    "rules"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tenant": {
+      "$ref": "#/$defs/tenant"
+    },
+    "settings": {
+      "$ref": "#/$defs/settings"
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/group"
+      }
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/device"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "lists": {
+      "type": "object",
+      "description": "Named domain lists referenced by rule.match.categories.",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "allow",
+        "block",
+        "throttle",
+        "verify"
+      ]
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$"
+    },
+    "clock": {
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+    },
+    "tenant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "school",
+            "company",
+            "hospital",
+            "isp",
+            "other"
+          ]
+        }
+      }
+    },
+    "quota": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "daily_down_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "daily_up_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "throttle_at_pct": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "block_at_pct": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "throttle_rate_kbps": {
+          "type": "integer",
+          "minimum": 8
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "timezone",
+        "reset_at",
+        "default_action",
+        "fail_mode",
+        "retention_days",
+        "quota",
+        "dns",
+        "datapath",
+        "api",
+        "dhcp"
+      ],
+      "properties": {
+        "timezone": {
+          "type": "string",
+          "description": "IANA name, e.g. Africa/Cairo"
+        },
+        "reset_at": {
+          "$ref": "#/$defs/clock"
+        },
+        "default_action": {
+          "$ref": "#/$defs/action"
+        },
+        "fail_mode": {
+          "type": "string",
+          "enum": [
+            "open",
+            "closed"
+          ]
+        },
+        "retention_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "quota": {
+          "$ref": "#/$defs/quota"
+        },
+        "dns": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "upstreams",
+            "block_response",
+            "strip_ech",
+            "block_dot"
+          ],
+          "properties": {
+            "upstreams": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "block_response": {
+              "type": "string",
+              "enum": [
+                "nxdomain",
+                "zero",
+                "refuse"
+              ]
+            },
+            "strip_ech": {
+              "type": "boolean"
+            },
+            "block_dot": {
+              "type": "boolean"
+            }
+          }
+        },
+        "datapath": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "lan_interface",
+            "wan_interface"
+          ],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "sim",
+                "nftables",
+                "windivert"
+              ]
+            },
+            "lan_interface": {
+              "type": "string"
+            },
+            "wan_interface": {
+              "type": "string"
+            },
+            "block_quic": {
+              "type": "boolean",
+              "description": "Drop UDP/443 to force TCP (optional)."
+            },
+            "block_dot": {
+              "type": "boolean",
+              "description": "Drop TCP+UDP/853 (optional)."
+            },
+            "force_dns": {
+              "type": "boolean",
+              "description": "Drop forwarded port 53 so clients must use the gateway resolver (optional)."
+            }
+          }
+        },
+        "api": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "listen",
+            "token"
+          ],
+          "properties": {
+            "listen": {
+              "type": "string"
+            },
+            "token": {
+              "type": "string",
+              "minLength": 16
+            }
+          }
+        },
+        "dhcp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "interface",
+            "range_start",
+            "range_end",
+            "subnet_mask",
+            "gateway",
+            "dns_server",
+            "lease_hours"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "interface": {
+              "type": "string"
+            },
+            "range_start": {
+              "type": "string",
+              "format": "ipv4"
+            },
+            "range_end": {
+              "type": "string",
+              "format": "ipv4"
+            },
+            "subnet_mask": {
+              "type": "string",
+              "format": "ipv4"
+            },
+            "gateway": {
+              "type": "string",
+              "format": "ipv4"
+            },
+            "dns_server": {
+              "type": "string",
+              "format": "ipv4"
+            },
+            "lease_hours": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 720
+            }
+          }
+        }
+      }
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "default_action": {
+          "$ref": "#/$defs/action"
+        },
+        "quota": {
+          "$ref": "#/$defs/quota"
+        },
+        "allow_domains": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/domain"
+          }
+        },
+        "block_domains": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/domain"
+          }
+        }
+      }
+    },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "mac",
+        "name",
+        "group"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mac": {
+          "type": "string",
+          "pattern": "^([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}$"
+        },
+        "ip": {
+          "type": "string",
+          "format": "ipv4"
+        },
+        "name": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "user": {
+          "type": "string"
+        },
+        "blocked": {
+          "type": "boolean"
+        },
+        "static": {
+          "type": "boolean"
+        },
+        "quota": {
+          "$ref": "#/$defs/quota"
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "priority",
+        "action",
+        "match"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Lower numbers win."
+        },
+        "action": {
+          "$ref": "#/$defs/action"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "bypass_quota": {
+          "type": "boolean"
+        },
+        "match": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "devices": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "groups": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "domains": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/domain"
+              }
+            },
+            "categories": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "protocols": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "tcp",
+                  "udp"
+                ]
+              }
+            },
+            "ports": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              }
+            }
+          }
+        },
+        "schedule": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "days",
+            "from",
+            "to"
+          ],
+          "properties": {
+            "days": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 6
+              }
+            },
+            "from": {
+              "$ref": "#/$defs/clock"
+            },
+            "to": {
+              "$ref": "#/$defs/clock"
+            }
+          }
+        }
+      }
+    }
+  }
+}
