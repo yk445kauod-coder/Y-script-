@@ -157,9 +157,57 @@ h1{font-family:var(--display);font-size:clamp(26px,2.8vw,34px);line-height:1.05;
 .hero-chip svg{width:13px;height:13px;color:#67e8f9}
 .hero-chip .dot{width:6px;height:6px;background:#34d399;box-shadow:none}
 .hero-meta{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;align-self:center;padding:14px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(255,255,255,.04);backdrop-filter:blur(8px)}
-.hero-meta>div{padding:9px}
+.hero-meta>div{padding:9px;min-width:0}
 .hero-meta .tag{color:#94a3b8;font-size:8.5px;letter-spacing:.12em}
-.hero-meta b{display:block;margin-top:5px;color:#fff;font-family:var(--mono);font-size:12.5px;direction:ltr;text-align:right}
+.hero-meta b{display:block;margin-top:5px;color:#fff;font-family:var(--mono);font-size:12.5px;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.network-band{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:14px 16px;background:linear-gradient(135deg,#fff,#f8faff);border:1px solid #dbe3f3;border-radius:16px;box-shadow:var(--shadow-sm)}
+.network-mark{width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#0f172a,#334155);color:#fff;font-family:var(--display);font-size:20px;font-weight:800;box-shadow:0 8px 18px rgba(15,23,42,.18)}
+.network-copy{min-width:0;flex:1}
+.network-copy .tag{display:block;margin-bottom:3px;color:var(--brand);font-size:8px;letter-spacing:.14em}
+.network-copy b{display:block;font-family:var(--display);font-size:20px;line-height:1.15;letter-spacing:-.02em}
+.network-copy small{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+.network-facts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.network-facts>div{min-width:78px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.network-facts span{display:block;color:var(--muted);font-family:var(--mono);font-size:7.5px;letter-spacing:.1em}
+.network-facts b{display:block;margin-top:3px;font-family:var(--mono);font-size:10px;direction:ltr;text-align:right;white-space:nowrap}
+.notice{display:flex;align-items:flex-start;gap:11px;margin:0 0 16px;padding:13px 14px;border:1px solid #fecdd3;border-radius:14px;background:#fff7f8}
+.notice .notice-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;background:#ffe4e6;color:#be123c}
+.notice .notice-icon svg{width:17px;height:17px}
+.notice b{display:block;font-size:12px}
+.notice span{display:block;margin-top:3px;color:#7f1d1d;font-size:10.5px;line-height:1.6}
+.notice .btn{margin-right:auto;align-self:center;flex:none}
+.flow{display:grid;grid-template-columns:1fr 52px 1fr 52px 1fr;align-items:center;gap:4px;margin:14px 0 4px}
+.flow-node{position:relative;padding:15px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:center;min-width:0}
+.flow-node .flow-ico{width:34px;height:34px;margin:0 auto 8px;border-radius:10px;display:grid;place-items:center;background:#eef2ff;color:var(--brand);font-family:var(--mono);font-size:11px;font-weight:700}
+.flow-node b{display:block;font-size:12px}
+.flow-node small{display:block;margin-top:4px;color:var(--muted);font-size:9px;line-height:1.5}
+.flow-node.router{background:#fff7ed;border-color:#fed7aa}.flow-node.router .flow-ico{background:#ffedd5;color:#c2410c}
+.flow-node.names{background:#eef2ff;border-color:#c7d2fe;box-shadow:0 10px 24px rgba(79,70,229,.12)}.flow-node.names .flow-ico{background:linear-gradient(135deg,#4f46e5,#06b6d4);color:#fff}
+.flow-link{position:relative;text-align:center;color:#94a3b8;font-family:var(--mono);font-size:8px}
+.flow-link::before{content:"";display:block;height:1px;background:linear-gradient(90deg,#cbd5e1,#818cf8,#cbd5e1);margin-bottom:5px}
+.flow-link::after{content:"";position:absolute;top:-2px;left:50%;width:6px;height:6px;border-top:1px solid #818cf8;border-left:1px solid #818cf8;transform:translateX(-50%) rotate(135deg)}
+.recovery{margin-top:14px;padding:16px;border:1px solid #dbe3f3;border-radius:16px;background:linear-gradient(135deg,#f8faff,#fff)}
+.recovery-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+.recovery-head .recovery-badge{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#eef2ff;color:var(--brand);flex:none}
+.recovery-head .recovery-badge svg{width:18px;height:18px}
+.recovery-head b{display:block;font-size:13px}
+.recovery-head span{display:block;margin-top:3px;color:var(--muted);font-size:10.5px;line-height:1.6}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.step{position:relative;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.step .step-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:#eef2ff;color:var(--brand);font-family:var(--mono);font-size:9px;font-weight:700}
+.step b{display:block;margin-top:8px;font-size:11.5px}
+.step p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.65}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mode-card{padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.mode-card.recommended{border-color:#a7f3d0;background:linear-gradient(135deg,#f0fdf4,#fff)}
+.mode-card .mode-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mode-card b{font-size:12px}
+.mode-card p{margin:7px 0 0;color:var(--muted);font-size:10px;line-height:1.65}
+.mode-card ul{margin:8px 0 0;padding:0 16px 0 0;color:var(--muted);font-size:10px;line-height:1.8}
+details.advanced{margin-top:14px;border:1px solid var(--line);border-radius:13px;background:#fbfcff;padding:0 14px}
+details.advanced summary{cursor:pointer;padding:12px 0;font-size:11.5px;font-weight:700;color:var(--ink);list-style:none}
+details.advanced summary::-webkit-details-marker{display:none}
+details.advanced[open]{padding-bottom:14px}
 .dash-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,.75fr);gap:16px;align-items:start}
 .stack{display:flex;flex-direction:column;gap:16px;min-width:0}
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}
@@ -271,6 +319,17 @@ pre{background:#0f172a;color:#e2e8f0;border:0;border-radius:12px;padding:13px;ov
   .stack{grid-template-columns:1fr}
   .hero.card{padding:20px}
   .hero-meta{grid-template-columns:1fr 1fr}
+  .network-band{align-items:flex-start;flex-wrap:wrap}
+  .network-copy{flex:1 1 calc(100% - 56px)}
+  .network-facts{width:100%;justify-content:flex-start}
+  .network-facts>div{flex:1;min-width:70px}
+  .flow{grid-template-columns:1fr;gap:6px}
+  .flow-link{height:18px;display:grid;place-items:center}
+  .flow-link::before{display:none}
+  .flow-link::after{position:static;transform:rotate(135deg)}
+  .steps,.mode-grid{grid-template-columns:1fr}
+  .notice{flex-wrap:wrap}
+  .notice .btn{margin-right:0;margin-top:4px}
   .modal{padding:20px}
   #login .modal{padding:24px}
 }
@@ -304,7 +363,7 @@ pre{background:#0f172a;color:#e2e8f0;border:0;border-radius:12px;padding:13px;ov
 <div id="app" class="app" hidden>
   <aside>
     <div class="brand"><div class="logo">N</div><div><b>NAMES</b><small>NETWORK ACCESS / MGMT</small></div></div>
-    <div class="workspace"><span class="dot"></span><div><b>البوابة المحلية</b><small>LOCAL-FIRST · NODE 01</small></div></div>
+    <div class="workspace"><span class="dot"></span><div><b id="workspaceName">البوابة المحلية</b><small id="workspaceMeta">LOCAL-FIRST · NODE 01</small></div></div>
     <nav id="nav"></nav>
     <div class="sidefoot">
       <div id="sideVersion" class="tag"></div>
@@ -429,8 +488,12 @@ async function loadAll(){
     ]);
     state.status=st;state.devices=devices||[];state.block=bl.block||[];state.allow=bl.allow||[];
     state.events=events||[];state.policy=policy;state.providers=ai.providers||[];state.zte=zte;state.reports=reports;
+    const tenant=(policy&&policy.tenant)||{};
+    const netName=tenant.name||"البوابة المحلية";
+    document.getElementById("workspaceName").textContent=netName;
+    document.getElementById("workspaceMeta").textContent=(st.mode||"local")+" · "+(st.node_last_seen?"NODE ONLINE":"NODE LOCAL");
     document.getElementById("sideVersion").textContent="v"+(st.version||"")+" · "+(st.mode||"");
-    document.getElementById("subtitle").textContent=(st.mode||"")+" · السياسة "+(st.policy_version||"")+" · اليوم "+(st.today||"");
+    document.getElementById("subtitle").textContent=netName+" · "+(st.mode||"")+" · السياسة "+(st.policy_version||"")+" · اليوم "+(st.today||"");
     const live=document.getElementById("liveText");
     if(live){live.textContent=st.network_blocked?"BLOCKED":"LIVE";live.parentElement.classList.toggle("off",!!st.network_blocked);}
     render();
@@ -474,6 +537,7 @@ function eventList(events){
 }
 function viewOverview(){
   const s=state.status||{};
+  const p=state.policy||{}, t=p.tenant||{}, cfg=p.settings||{}, dhcp=cfg.dhcp||{};
   const devs=state.devices||[];
   const blocked=devs.filter(d=>d.blocked).length;
   const down=devs.reduce((a,d)=>a+Number(d.down||0),0);
@@ -481,15 +545,21 @@ function viewOverview(){
   const traffic=bstr(down+up), detail=`<span dir="ltr">↓ ${fmtBytes(down)} · ↑ ${fmtBytes(up)}</span>`;
   const online=!s.network_blocked;
   const events=(state.events||[]).slice(0,6);
+  const netName=t.name||"NAMES";
+  const kind={school:"مؤسسة تعليمية",company:"شركة",hospital:"مستشفى",isp:"مزوّد خدمة"}[t.kind]||"شبكة";
+  const nodeOffline=(s.mode||"").includes("cloud")&&!s.node_last_seen;
+  const range=dhcp.range_start?`${dhcp.range_start} — ${dhcp.range_end}`:"غير مضبوط";
   return `
+  ${nodeOffline?`<div class="notice"><div class="notice-icon">${icon("alert")}</div><div><b>البوابة المحلية مش متصلة بالسحابة</b><span>اللوحة بتعرض آخر سياسة محفوظة، لكن مفيش أجهزة أو عدادات حية لحد ما الـ node يبعت heartbeat. شغّل NAMES على جهاز البوابة بنفس NODE_TOKEN.</span></div><button class="btn small" onclick="go('policy')">إعداد الربط</button></div>`:""}
   <div class="hero card">
     <div class="hero-main">
-      <div class="eyebrow">GATEWAY / ${esc(s.mode||"local")} / ${esc(s.today||"")}</div>
+      <div class="eyebrow">NETWORK / ${esc(netName)} / ${esc(s.mode||"local")} / ${esc(s.today||"")}</div>
       <div class="hero-status"><span class="status-orb ${online?"on":"off"}"></span>${online?"الشبكة تعمل":"الشبكة مقطوعة"}</div>
       <div class="hint">${online?"المرور يمر عبر البوابة ويُحسب لكل جهاز. القرارات تُطبَّق محلياً حتى لو انقطعت السحابة.":"كل الأجهزة محجوبة الآن. استخدم «استعادة الشبكة» أو زر الطوارئ للرجوع للوضع الطبيعي."}</div>
       <div class="hero-actions">
+        <span class="hero-chip">${icon("wifi")} ${esc(netName)}</span>
         <span class="hero-chip"><span class="dot"></span>${online?"المرور مسموح":"المرور محجوب"}</span>
-        <span class="hero-chip">${icon("wifi")} ${s.datapath_ok?"Data plane OK":"Data plane CHECK"}</span>
+        <span class="hero-chip">${s.datapath_ok?"Data plane OK":"Data plane CHECK"}</span>
       </div>
     </div>
     <div class="hero-meta">
@@ -497,6 +567,16 @@ function viewOverview(){
       <div><span class="tag">POLICY</span><b>${esc(s.policy_version||"—")}</b></div>
       <div><span class="tag">DEVICES</span><b>${devs.length}</b></div>
       <div><span class="tag">DATAPATH</span><b>${s.datapath_ok?"OK":"CHECK"}</b></div>
+    </div>
+  </div>
+  <div class="network-band">
+    <div class="network-mark">N</div>
+    <div class="network-copy"><span class="tag">NETWORK IDENTITY</span><b>${esc(netName)}</b><small>${esc(kind)} · ${esc(t.id||"network")} · ${esc(s.today||"")}</small></div>
+    <div class="network-facts">
+      <div><span>DHCP</span><b>${dhcp.enabled?"ON":"OFF"}</b></div>
+      <div><span>GATEWAY</span><b>${esc(dhcp.gateway||"—")}</b></div>
+      <div><span>RANGE</span><b>${esc(range)}</b></div>
+      <div><span>NODE</span><b>${s.node_last_seen?"ONLINE":"LOCAL"}</b></div>
     </div>
   </div>
   <div class="grid stats">
@@ -861,32 +941,63 @@ async function aiClassify(){
 
 function viewZTE(){
   const z=(state.policy&&state.policy.settings&&state.policy.settings.zte)||{};
-  return `<div class="two">
-  <div class="card"><h2>ZTE adapter (Mode B)</h2>
-    <p class="hint">ZTE لا يوفّر API قياسي. اضبط Base URL ومسارات DHCP من واجهة راوترك. اختبر الاتصال قبل الاعتماد. كلمة المرور تُخزَّن محلياً؛ الأفضل ضبط ZTE_PASSWORD في بيئة الخدمة.</p>
-    <div class="formgrid">
-      ${checkbox("تشغيل المحول","z_on",z.enabled)}
-      ${field("Base URL","z_url",z.base_url||"http://192.168.1.1")}
-      ${field("Username","z_user",z.username||"admin")}
-      ${field("Password","z_pass","","password")}
-      ${field("DHCP ON path","z_on_path",z.dhcp_on_path||"")}
-      ${field("DHCP OFF path","z_off_path",z.dhcp_off_path||"")}
-      ${field("Login path (اختياري)","z_login",z.login_path||"")}
-      ${field("CSRF field (اختياري)","z_csrf",z.csrf_field||"")}
-      ${field("Username field","z_ufield",z.username_field||"Username")}
-      ${field("Password field","z_pfield",z.password_field||"Password")}
+  const active=!!z.enabled;
+  return `<div class="stack">
+  <div class="card">
+    <div class="spread" style="align-items:flex-start">
+      <div><div class="eyebrow">ZTE / ROUTER BRIDGE</div><h2 style="border:0;padding:0;margin:4px 0 0;font-family:var(--display);font-size:24px">راوتر ZTE بدون تعقيد</h2></div>
+      <span class="pill ${active?"warn":"ok"}">${active?"Mode B مفعّل":"Mode A أساسي"}</span>
     </div>
-    <div class="row" style="margin-top:10px">${checkbox("إعادة تشغيل DHCP تلقائياً عند الطوارئ","z_auto",z.auto_restore_dhcp)}</div>
-    <div class="row" style="margin-top:18px">
-      <button class="btn primary" onclick="saveZTE()">حفظ</button>
-      <button class="btn" onclick="testZTE()">اختبار الاتصال</button>
-      <button class="btn ok" onclick="zteDhcp(true)">تشغيل DHCP</button>
-      <button class="btn danger" onclick="zteDhcp(false)">إيقاف DHCP</button>
+    <p class="hint" style="max-width:70ch;margin-top:8px">الوضع A مش محتاج باسورد الراوتر ولا API: NAMES بياخد DHCP ويعطي نفسه Gateway وDNS، والراوتر بيفضل يعمل NAT للإنترنت. الوضع B اختياري لو عاوز NAMES يتحكم في DHCP/queues من واجهة الراوتر.</p>
+    <div class="flow">
+      <div class="flow-node router"><div class="flow-ico">ZTE</div><b>الراوتر</b><small>DHCP: OFF<br>NAT فقط</small></div>
+      <div class="flow-link">LAN</div>
+      <div class="flow-node names"><div class="flow-ico">N</div><b>NAMES</b><small>DHCP + DNS<br>Gateway + Quota</small></div>
+      <div class="flow-link">WiFi</div>
+      <div class="flow-node"><div class="flow-ico">◫</div><b>الأجهزة</b><small>موبايل / لابتوب<br>بدون agent</small></div>
     </div>
-    <div id="zte_out" style="margin-top:14px"></div>
   </div>
-  <div class="card"><h2>حالة المحول</h2><pre class="mono">${esc(JSON.stringify(state.zte||{},null,2))}</pre>
-  <p class="hint">لو الراوتر لا يسمح بهذه المسارات، استخدم الوضع A (NAMES هو DHCP) أو اتبع خطوات الطوارئ في docs/04-deployment-zte.md.</p></div>
+  <div class="card">
+    <div class="recovery">
+      <div class="recovery-head"><div class="recovery-badge">${icon("alert")}</div><div><b>نسيت كلمة سر الراوتر؟</b><span>مفيش سوفتوير يقرا باسورد مش معروف، لكن فيه طريق استعادة واضح. الوضع A بيقلل الاعتماد على الراوتر لأقل حد.</span></div></div>
+      <div class="steps">
+        <div class="step"><span class="step-num">01</span><b>Reset 10 ثواني</b><p>اضغط زر Reset في ضهر الراوتر 10 ثواني. هيرجع admin والباسورد لملصق الراوتر، لكن إعداد PPPoE/WiFi هيتمسح.</p></div>
+        <div class="step"><span class="step-num">02</span><b>دخول من 192.168.1.1</b><p>جرّب بيانات الملصق. لو مش موجودة: admin/admin أو admin/password. متكررش التخمين كتير عشان الحساب مايتقفلش.</p></div>
+        <div class="step"><span class="step-num">03</span><b>خلي NAMES هو DHCP</b><p>من الراوتر: اقفل DHCP. من NAMES: شغّل الوضع A. خلاص مش محتاج API ولا باسورد في التشغيل اليومي.</p></div>
+      </div>
+      <div class="mode-grid">
+        <div class="mode-card recommended"><div class="mode-top"><b>Mode A — موصى به</b><span class="pill ok">جاهز</span></div><p>NAMES هو DHCP + Gateway + DNS. الراوتر مجرد إنترنت. مفيش API ومفيش باسورد محفوظ.</p><ul><li>أقل تعقيد وأقل نقاط فشل</li><li>يشتغل مع أي راوتر</li><li>محتاج تقفل DHCP مرة واحدة</li></ul></div>
+        <div class="mode-card"><div class="mode-top"><b>Mode B — اختياري</b><span class="pill warn">محتاج دخول</span></div><p>NAMES بيدخل واجهة الراوتر ويغير DHCP/queues. لو الباسورد ضاع، لازم Reset.</p><ul><li>مفيد لو مش قادر تقفل DHCP يدوياً</li><li>محتاج مسارات الواجهة</li><li>مش شرط للوظيفة الأساسية</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <details class="advanced" ${active?"open":""}>
+      <summary>إعداد Mode B المتقدم (اختياري)</summary>
+      <p class="hint">ZTE مفيش API قياسي. اضبط Base URL ومسارات DHCP من واجهة راوترك، واختبر قبل الاعتماد. الباسورد يتخزن محلياً؛ الأفضل ZTE_PASSWORD في بيئة الخدمة.</p>
+      <div class="formgrid">
+        ${checkbox("تشغيل المحول","z_on",z.enabled)}
+        ${field("Base URL","z_url",z.base_url||"http://192.168.1.1")}
+        ${field("Username","z_user",z.username||"admin")}
+        ${field("Password","z_pass","","password")}
+        ${field("DHCP ON path","z_on_path",z.dhcp_on_path||"")}
+        ${field("DHCP OFF path","z_off_path",z.dhcp_off_path||"")}
+        ${field("Login path (اختياري)","z_login",z.login_path||"")}
+        ${field("CSRF field (اختياري)","z_csrf",z.csrf_field||"")}
+        ${field("Username field","z_ufield",z.username_field||"Username")}
+        ${field("Password field","z_pfield",z.password_field||"Password")}
+      </div>
+      <div class="row" style="margin-top:10px">${checkbox("إعادة تشغيل DHCP تلقائياً عند الطوارئ","z_auto",z.auto_restore_dhcp)}</div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn primary" onclick="saveZTE()">حفظ</button>
+        <button class="btn" onclick="testZTE()">اختبار الاتصال</button>
+        <button class="btn ok" onclick="zteDhcp(true)">تشغيل DHCP</button>
+        <button class="btn danger" onclick="zteDhcp(false)">إيقاف DHCP</button>
+      </div>
+      <div id="zte_out" style="margin-top:14px"></div>
+    </details>
+  </div>
+  <div class="card"><h2>حالة المحول</h2>${state.zte&&state.zte.error?`<div class="empty-state compact"><div class="empty-icon">${icon("zte")}</div><b>Mode B غير متاح من السحابة</b><span>${esc(state.zte.error)}</span></div>`:`<pre class="mono">${esc(JSON.stringify(state.zte||{},null,2))}</pre>`}</div>
   </div>`;
 }
 function fillZTEForm(){}
