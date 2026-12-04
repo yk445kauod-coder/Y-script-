@@ -127,3 +127,7 @@ advanced reporting) تُشغَّل كعملية/خدمة منفصلة وتتصل
 
 > هذا ليس رأياً قانونياً. لازم محامٍ يراجع قبل البيع، خصوصاً لتوزيع WinDivert
 > (LGPLv3) وnDPI/npcap على Windows.
+
+---
+
+Built by [Egytronic](https://egytronic.pages.dev/) — Youssef Khamis Ibrahim
